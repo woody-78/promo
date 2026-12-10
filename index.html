@@ -1,302 +1,720 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
-  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
-  <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet">
-  <meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
-  <meta name="color-scheme" content="light only">
-  <meta name="theme-color" content="#0F172A">
-  <meta property="og:title" content="UPi학원 모바일 학습 클리닉">
-  <meta property="og:description" content="UPi학원 개인 맞춤형 모바일 오답 보완 리포트 전용 페이지입니다.">
-  <title>UPi학원 모바일 학습 클리닉</title>
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
-  <noscript>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  </noscript>
-  <style>
-    :root {
-      color-scheme: light only;
-      --bg-outer: #E2E8F0;
-      --bg-app: #F8FAFC;
-      --surface: #FFFFFF;
-      --navy-900: #0F172A;
-      --navy-800: #1E293B;
-      --accent: #2563EB;
-      --accent-soft: #EFF6FF;
-      --accent-border: #BFDBFE;
-      --text-main: #0F172A;
-      --text-sub: #475569;
-      --text-muted: #64748B;
-      --border: #E2E8F0;
-      --safe-top: env(safe-area-inset-top, 0px);
-      --safe-bottom: env(safe-area-inset-bottom, 0px);
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+<meta name="theme-color" content="#0B1F3A">
+<meta name="color-scheme" content="light only">
+<meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
 
-    *, *::before, *::after {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+<!-- 검색 및 카카오톡/문자 미리보기(OpenGraph) 메타 태그 -->
+<title>UPi학원 · Woody T. 공식 특강 안내 | 수능 Highlight 전략 풀이</title>
+<meta name="description" content="UPi학원 고등부 영어 이성준 강사(Woody T.) 공식 특강 안내. 2027 겨울방학 고1·2 수능 Highlight 전략 풀이 6주 완성 (반별 5명 · 10명 마감).">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://woody-promo.pages.dev/">
+<meta property="og:title" content="UPi학원 · Woody T. | 2027 겨울방학 수능 Highlight 전략 풀이">
+<meta property="og:description" content="필자는 Highlight(강조점)로 요지를 말한다. 6주(1+12회) 완성 · 듣기 37점 고정 · 자기속도 독해 × 징검다리 밑줄 풀이.">
+<meta property="og:image" content="https://drive.google.com/thumbnail?id=18oF90klaYnRR5hqgpO9jBYAcYqdNmxZk&sz=w1000">
 
-    html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      min-height: 100vh;
-      min-height: 100dvh;
-      background: var(--bg-outer);
-      color: var(--text-main);
-      font-family: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "SamsungOneKorean", "Noto Sans KR", "Malgun Gothic", sans-serif;
-      -webkit-font-smoothing: antialiased;
-      -webkit-text-size-adjust: 100%;
-      text-size-adjust: 100%;
-      word-break: keep-all;
-    }
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root {
+    --navy-950: #061326;
+    --navy-900: #0B1F3A;
+    --navy-800: #122E56;
+    --navy-700: #1D437A;
+    --blue-600: #1D4ED8;
+    --blue-50:  #EFF6FF;
+    --gold-600: #B45309;
+    --gold-500: #D97706;
+    --gold-400: #F59E0B;
+    --gold-300: #FCD34D;
+    --gold-100: #FEF3C7;
+    --gold-50:  #FFFBEB;
+    --emerald-700: #047857;
+    --emerald-50:  #ECFDF5;
+    --slate-900: #0F172A;
+    --slate-700: #334155;
+    --slate-600: #475569;
+    --slate-500: #64748B;
+    --slate-200: #E2E8F0;
+    --slate-100: #F1F5F9;
+    --slate-50:  #F8FAFC;
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+  }
 
-    .shell {
-      width: 100%;
-      max-width: 480px;
-      min-height: 100vh;
-      min-height: 100dvh;
-      margin: 0 auto;
-      background: var(--bg-app);
-      display: flex;
-      flex-direction: column;
-      padding: calc(18px + var(--safe-top)) 16px calc(22px + var(--safe-bottom));
-      box-shadow: 0 0 40px rgba(15, 23, 42, 0.14);
-    }
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
 
-    .hero-card {
-      background: linear-gradient(155deg, #0F172A 0%, #1E293B 62%, #1D4ED8 100%);
-      color: #FFFFFF;
-      border-radius: 22px;
-      padding: 28px 22px 24px;
-      text-align: center;
-      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.22);
-      position: relative;
-      overflow: hidden;
-      margin-bottom: 14px;
-    }
+  html, body {
+    width: 100%;
+    min-height: 100%;
+    background: #060D1A;
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'SamsungOneKorean', 'Malgun Gothic', sans-serif;
+    color: var(--slate-900);
+    line-height: 1.48;
+    letter-spacing: -0.025em;
+    word-break: keep-all;
+    -webkit-font-smoothing: antialiased;
+  }
 
-    .hero-card::before {
-      content: "";
-      position: absolute;
-      top: -60px;
-      right: -60px;
-      width: 190px;
-      height: 190px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.06);
-      pointer-events: none;
-    }
+  .shell {
+    width: 100%;
+    max-width: 460px;
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin: 0 auto;
+    background: var(--slate-50);
+    box-shadow: 0 0 48px rgba(0, 0, 0, 0.6);
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+  }
 
-    .brand-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      color: #E0F2FE;
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      padding: 5px 13px;
-      border-radius: 999px;
-      margin-bottom: 14px;
-    }
+  /* ==================== TOP HERO HEADER ==================== */
+  .hero {
+    background: radial-gradient(circle at 88% 10%, #1C457D 0%, var(--navy-900) 52%, var(--navy-950) 100%);
+    color: #FFFFFF;
+    padding: calc(var(--safe-top) + 20px) 18px 26px;
+    position: relative;
+  }
 
-    .brand-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #60A5FA;
-      display: inline-block;
-    }
+  .brand-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+  }
 
-    .hero-title {
-      margin: 0 0 10px;
-      font-size: 24px;
-      font-weight: 900;
-      line-height: 1.32;
-      letter-spacing: -0.03em;
-    }
+  .brand-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(245, 158, 11, 0.42);
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #FFFFFF;
+  }
 
-    .hero-title span {
-      color: #60A5FA;
-    }
+  .brand-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--gold-400);
+    box-shadow: 0 0 8px rgba(245, 158, 11, 0.8);
+  }
 
-    .hero-desc {
-      margin: 0;
-      font-size: 13.5px;
-      line-height: 1.58;
-      color: #CBD5E1;
-      font-weight: 500;
-    }
+  .share-mini-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(255, 255, 255, 0.08);
+    color: #E2E8F0;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.18s ease, border-color 0.18s ease;
+  }
+  .share-mini-btn:active {
+    background: rgba(245, 158, 11, 0.2);
+    border-color: var(--gold-400);
+    color: #FEF3C7;
+  }
 
-    .info-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px 16px 14px;
-      margin-bottom: 12px;
-      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.05);
-    }
+  .hero-kicker {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--gold-400);
+    letter-spacing: 0.03em;
+    margin-bottom: 6px;
+  }
 
-    .card-title {
-      margin: 0 0 11px;
-      font-size: 13.5px;
-      font-weight: 800;
-      color: var(--navy-900);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
+  .hero-title {
+    font-size: clamp(24px, 6.6vw, 29px);
+    font-weight: 900;
+    line-height: 1.22;
+    letter-spacing: -0.035em;
+    margin-bottom: 10px;
+  }
+  .hero-title .hl {
+    color: var(--gold-400);
+  }
 
-    .card-title .dot {
-      color: var(--accent);
-    }
+  .hero-sub {
+    font-size: 12.8px;
+    color: #CBD5E1;
+    line-height: 1.52;
+    margin-bottom: 18px;
+  }
+  .hero-sub strong {
+    color: #FEF3C7;
+    font-weight: 800;
+  }
 
-    .step-list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
+  /* Instructor Card */
+  .inst-card {
+    background: #FFFFFF;
+    color: var(--slate-900);
+    border-radius: 15px;
+    padding: 13px 14px;
+    border: 2px solid var(--gold-400);
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    gap: 12px;
+    align-items: center;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
+  }
 
-    .step-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      font-size: 13px;
-      line-height: 1.5;
-      color: #334155;
-    }
+  .inst-photo {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2.5px solid var(--navy-800);
+    display: block;
+    background: var(--slate-100);
+  }
 
-    .step-num {
-      flex-shrink: 0;
-      width: 22px;
-      height: 22px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      border: 1px solid var(--accent-border);
-      color: var(--accent);
-      font-size: 11.5px;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      margin-top: 1px;
-    }
+  .inst-name {
+    font-size: 15px;
+    font-weight: 900;
+    color: var(--navy-900);
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 4px;
+  }
+  .inst-tag {
+    font-size: 10.5px;
+    font-weight: 800;
+    color: var(--gold-600);
+    background: var(--gold-50);
+    border: 1px solid #FDE68A;
+    padding: 1.5px 7px;
+    border-radius: 5px;
+  }
 
-    .step-item strong {
-      color: var(--navy-900);
-      font-weight: 800;
-    }
+  .inst-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px 8px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--slate-700);
+  }
+  .inst-list li {
+    position: relative;
+    padding-left: 9px;
+    white-space: nowrap;
+  }
+  .inst-list li::before {
+    content: "▪";
+    position: absolute;
+    left: 0;
+    color: var(--gold-500);
+    font-size: 9px;
+  }
 
-    .privacy-box {
-      background: #F1F5F9;
-      border: 1px solid #CBD5E1;
-      border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 12.2px;
-      line-height: 1.55;
-      color: var(--text-sub);
-      margin-bottom: 14px;
-    }
+  /* ==================== MAIN BODY ==================== */
+  .main {
+    flex: 1;
+    padding: 18px 16px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
 
-    .privacy-box strong {
-      color: var(--navy-900);
-      display: block;
-      margin-bottom: 3px;
-      font-size: 12.6px;
-    }
+  .section-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 900;
+    color: var(--navy-900);
+    padding: 0 2px;
+  }
+  .live-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 10.5px;
+    font-weight: 800;
+    color: var(--emerald-700);
+    background: var(--emerald-50);
+    border: 1px solid #A7F3D0;
+    padding: 2.5px 8px;
+    border-radius: 999px;
+  }
+  .live-badge::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #10B981;
+  }
 
-    .contact-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      width: 100%;
-      padding: 15px 18px;
-      border-radius: 14px;
-      background: var(--navy-900);
-      color: #FFFFFF;
-      text-decoration: none;
-      font-size: 15px;
-      font-weight: 800;
-      letter-spacing: -0.01em;
-      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.18);
-      margin-bottom: 16px;
-    }
+  /* Featured Promo Card */
+  .promo-card {
+    background: #FFFFFF;
+    border: 1.5px solid var(--slate-200);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 10px 26px rgba(11, 31, 58, 0.08);
+  }
 
-    .contact-btn span.tel {
-      color: #60A5FA;
-    }
+  .promo-head {
+    background: linear-gradient(125deg, var(--navy-900) 0%, var(--navy-700) 100%);
+    color: #FFFFFF;
+    padding: 16px 16px 14px;
+    border-bottom: 3px solid var(--gold-400);
+  }
 
-    .footer {
-      margin-top: auto;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
-      text-align: center;
-      font-size: 11.5px;
-      line-height: 1.6;
-      color: var(--text-muted);
-      font-weight: 600;
-    }
+  .promo-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 9px;
+  }
+  .pill-gold {
+    background: var(--gold-400);
+    color: var(--navy-900);
+    font-size: 10.8px;
+    font-weight: 900;
+    padding: 3.5px 9px;
+    border-radius: 6px;
+  }
+  .pill-outline {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #E2E8F0;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 3.5px 8px;
+    border-radius: 6px;
+  }
 
-    .footer strong {
-      color: var(--navy-900);
-      font-weight: 800;
-    }
-  </style>
+  .promo-title {
+    font-size: 21px;
+    font-weight: 900;
+    line-height: 1.24;
+    letter-spacing: -0.03em;
+    margin-bottom: 5px;
+  }
+  .promo-title .hl {
+    color: var(--gold-300);
+  }
+
+  .promo-quote {
+    font-size: 12.2px;
+    font-weight: 700;
+    color: #FEF3C7;
+    opacity: 0.96;
+  }
+
+  .promo-body {
+    padding: 15px 15px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+  }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .info-box {
+    background: var(--slate-50);
+    border: 1px solid var(--slate-200);
+    border-radius: 11px;
+    padding: 9px 10px;
+  }
+  .info-box.full {
+    grid-column: 1 / -1;
+  }
+  .info-k {
+    display: block;
+    font-size: 10px;
+    font-weight: 800;
+    color: var(--gold-600);
+    margin-bottom: 2px;
+  }
+  .info-v {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--navy-900);
+  }
+
+  .highlights {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .hl-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    background: var(--blue-50);
+    border: 1px solid #DBEAFE;
+    border-radius: 10px;
+    padding: 8.5px 10px;
+    font-size: 11.8px;
+    color: var(--slate-700);
+    line-height: 1.42;
+  }
+  .hl-num {
+    flex-shrink: 0;
+    font-size: 10px;
+    font-weight: 900;
+    color: #FFFFFF;
+    background: var(--navy-900);
+    padding: 2px 6px;
+    border-radius: 5px;
+    margin-top: 1px;
+  }
+  .hl-row strong {
+    color: var(--navy-900);
+  }
+
+  .kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px;
+  }
+  .kpi-item {
+    border-radius: 11px;
+    padding: 8px 6px;
+    text-align: center;
+    border: 1px solid var(--slate-200);
+    background: #FFFFFF;
+  }
+  .kpi-item.k1 { background: var(--blue-50); border-color: #BFDBFE; }
+  .kpi-item.k2 { background: var(--gold-50); border-color: #FDE68A; }
+  .kpi-item.k3 { background: var(--emerald-50); border-color: #A7F3D0; }
+  .kpi-lbl {
+    font-size: 9.8px;
+    font-weight: 800;
+    color: var(--slate-600);
+    margin-bottom: 2px;
+  }
+  .kpi-val {
+    font-size: 14px;
+    font-weight: 900;
+    letter-spacing: -0.03em;
+  }
+  .kpi-item.k1 .kpi-val { color: var(--blue-600); }
+  .kpi-item.k2 .kpi-val { color: var(--gold-600); }
+  .kpi-item.k3 .kpi-val { color: var(--emerald-700); }
+
+  /* Primary CTA Button */
+  .cta-primary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: 13px;
+    background: linear-gradient(120deg, var(--gold-500), var(--gold-400));
+    color: var(--navy-950);
+    font-size: 14.5px;
+    font-weight: 900;
+    text-decoration: none;
+    box-shadow: 0 8px 20px rgba(217, 119, 6, 0.32);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .cta-primary:active {
+    transform: translateY(1px);
+    box-shadow: 0 4px 12px rgba(217, 119, 6, 0.25);
+  }
+
+  .cta-hint {
+    text-align: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--slate-500);
+    margin-top: -4px;
+  }
+
+  /* Consultation Card */
+  .consult-card {
+    background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-800) 100%);
+    color: #FFFFFF;
+    border-radius: 16px;
+    padding: 16px;
+    text-align: center;
+    border: 1.5px solid rgba(245, 158, 11, 0.45);
+  }
+  .consult-k {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--gold-300);
+    margin-bottom: 3px;
+  }
+  .consult-tel {
+    font-size: 24px;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    margin-bottom: 11px;
+  }
+  .consult-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    width: 100%;
+    padding: 12px;
+    border-radius: 11px;
+    background: #FFFFFF;
+    color: var(--navy-900);
+    font-size: 13.5px;
+    font-weight: 900;
+    text-decoration: none;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+  }
+
+  /* Footer */
+  .footer {
+    padding: 12px 16px calc(var(--safe-bottom) + 20px);
+    text-align: center;
+    background: var(--slate-100);
+    border-top: 1px solid var(--slate-200);
+  }
+  .motto {
+    font-style: italic;
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--navy-900);
+    letter-spacing: 0.02em;
+  }
+  .copy {
+    font-size: 10.8px;
+    font-weight: 600;
+    color: var(--slate-500);
+    margin-top: 3px;
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(var(--safe-bottom) + 22px);
+    transform: translate(-50%, 16px);
+    background: rgba(11, 31, 58, 0.94);
+    color: #FEF3C7;
+    border: 1px solid rgba(245, 158, 11, 0.55);
+    padding: 9px 15px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 800;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.22s ease, transform 0.22s ease;
+    z-index: 100;
+    white-space: nowrap;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+</style>
 </head>
 <body>
-  <main class="shell">
-    <section class="hero-card">
-      <div class="brand-badge">
+
+<div class="shell">
+  <!-- 상단 브랜드 헤더 -->
+  <header class="hero">
+    <div class="brand-bar">
+      <div class="brand-pill">
         <span class="brand-dot"></span>
-        <span>UPi ACADEMY CLINIC</span>
+        UPi학원 · Woody T. 공식 안내
       </div>
-      <h1 class="hero-title"><span>UPi학원</span> 개인 맞춤형<br>모바일 학습 클리닉</h1>
-      <p class="hero-desc">학생별 오답 보완 리포트 및 학습 자료가<br>제공되는 전용 학습 공간입니다.</p>
-    </section>
-
-    <section class="info-card">
-      <h2 class="card-title"><span class="dot">●</span> 리포트 열람 안내</h2>
-      <ol class="step-list">
-        <li class="step-item">
-          <span class="step-num">1</span>
-          <span>카카오톡으로 전달받은 <strong>개인 전용 링크</strong>를 누르면 내 리포트로 바로 연결됩니다.</span>
-        </li>
-        <li class="step-item">
-          <span class="step-num">2</span>
-          <span>화면 하단 버튼 또는 <strong>좌우 스와이프</strong>로 문항별 시선 포인트와 변형 해설을 학습하세요.</span>
-        </li>
-        <li class="step-item">
-          <span class="step-num">3</span>
-          <span>각 문항 하단의 <strong>10초 자가 점검</strong>을 터치해 핵심 근거를 직접 확인하며 마무리하세요.</span>
-        </li>
-      </ol>
-    </section>
-
-    <div class="privacy-box">
-      <strong>개인정보 보호 안내</strong>
-      학생 개인별 학습 기록 보호를 위해 전체 리포트 목록은 공개되지 않으며, 외부 검색엔진 노출이 차단되어 있습니다. 링크를 분실한 경우 학원으로 문의해 주세요.
+      <button type="button" class="share-mini-btn" id="copyLinkBtn" aria-label="홍보 주소 복사">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+          <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+        </svg>
+        주소 복사
+      </button>
     </div>
 
-    <a class="contact-btn" href="tel:031-859-0509">
-      <span>UPi학원 상담 및 문의</span>
-      <span class="tel">031.859.0509</span>
-    </a>
+    <div class="hero-kicker">YANGJU HIGH SCHOOL ENGLISH · CSAT &amp; SCHOOL EXAM</div>
+    <h1 class="hero-title">수능 1등급은 <span class="hl">전략</span>입니다</h1>
+    <p class="hero-sub">
+      역대 어떤 수능 1등급 학생도 모든 단어를 알고 있지 않았고, 모든 문장을 완벽하게 독해하지 못했습니다. <strong>검증된 풀이 원칙과 6주 누적 체화 시스템</strong>을 지금 확인하세요.
+    </p>
 
-    <footer class="footer">
-      <strong>UPi학원</strong> · 031.859.0509<br>
-      Created by Woody T.
-    </footer>
+    <div class="inst-card">
+      <img class="inst-photo" src="https://drive.google.com/thumbnail?id=18oF90klaYnRR5hqgpO9jBYAcYqdNmxZk&sz=w1000" referrerpolicy="no-referrer" alt="이성준 강사(Woody T.) 프로필 사진">
+      <div>
+        <div class="inst-name">
+          이성준 강사
+          <span class="inst-tag">Woody T.</span>
+        </div>
+        <ul class="inst-list">
+          <li>고등부 영어 <strong>17년</strong></li>
+          <li>진로·학습·입시 코칭</li>
+          <li>입시컨설팅 <strong>9년</strong></li>
+          <li>(전) 이투스 검토단</li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <!-- 메인 홍보 카드 영역 -->
+  <main class="main">
+    <div class="section-label">
+      <span>진행 중인 특강 안내</span>
+      <span class="live-badge">선착순 10명 마감</span>
+    </div>
+
+    <!-- [안내] 추후 새로운 홍보 페이지를 추가할 때 아래 <article class="promo-card"> 블록을 복사해 위에 붙여넣으세요 -->
+    <article class="promo-card">
+      <div class="promo-head">
+        <div class="promo-pills">
+          <span class="pill-gold">2027 겨울방학 고1·2 특강</span>
+          <span class="pill-outline">6주 완성 · 총 1+12회 (OT 포함)</span>
+        </div>
+        <h2 class="promo-title">수능 <span class="hl">Highlight</span> 전략 풀이</h2>
+        <p class="promo-quote">필자는 Highlight(강조점)로 요지를 말한다</p>
+      </div>
+
+      <div class="promo-body">
+        <div class="info-grid">
+          <div class="info-box">
+            <span class="info-k">수강 대상 · 정원</span>
+            <span class="info-v">고1·2 ㅣ 반별 5명 (10명 마감)</span>
+          </div>
+          <div class="info-box">
+            <span class="info-k">수업 일정</span>
+            <span class="info-v">주 2회 (월/수·화/목) × 2시간</span>
+          </div>
+          <div class="info-box full">
+            <span class="info-k">개강 기간</span>
+            <span class="info-v">1월 ~ 2월 말 · 6주 완성 (공휴일 제외)</span>
+          </div>
+        </div>
+
+        <div class="highlights">
+          <div class="hl-row">
+            <span class="hl-num">01</span>
+            <span><strong>70분 4파트 시간 배분 고정</strong> — 듣기 37점 만점 + 자투리 독해 병행으로 OMR 5분 방어</span>
+          </div>
+          <div class="hl-row">
+            <span class="hl-num">02</span>
+            <span><strong>탈(脫)받아쓰기 [유료] 클래스카드</strong> — 역대 수능 기출 음성 직청직해 주간 루틴</span>
+          </div>
+          <div class="hl-row">
+            <span class="hl-num">03</span>
+            <span><strong>자기속도 독해 × 징검다리 밑줄 풀이</strong> — 10가지 지문 구조·오답 6원칙·어법 TOP 5 누적 완성</span>
+          </div>
+        </div>
+
+        <div class="kpi-strip">
+          <div class="kpi-item k1">
+            <div class="kpi-lbl">독해 정확성</div>
+            <div class="kpi-val">+20~25%p</div>
+          </div>
+          <div class="kpi-item k2">
+            <div class="kpi-lbl">지문당 속도</div>
+            <div class="kpi-val">25~30%↓</div>
+          </div>
+          <div class="kpi-item k3">
+            <div class="kpi-lbl">기대 점수 향상</div>
+            <div class="kpi-val">+12~18점</div>
+          </div>
+        </div>
+
+        <!-- 저장소에 업로드된 모바일 특강 상세 페이지 연결 -->
+        <a class="cta-primary" href="./CSAT-Highlight-Strategy-promo-mobile%20ver.html">
+          <span>6주 커리큘럼 · 전략 상세 보기</span>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </a>
+        <p class="cta-hint">터치하면 11장 모바일 전용 스와이프 안내서로 바로 이동합니다.</p>
+      </div>
+    </article>
+
+    <!-- 전화 상담 바로 연결 카드 -->
+    <section class="consult-card" aria-label="특강 등록 및 개별 진단 상담">
+      <div class="consult-k">특강 등록 및 개별 진단 상담</div>
+      <div class="consult-tel">031.859.0509</div>
+      <a class="consult-btn" href="tel:031-859-0509">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24 11.36 11.36 0 003.58.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.36 11.36 0 00.57 3.58 1 1 0 01-.25 1.01l-2.2 2.2z"/>
+        </svg>
+        전화 상담 바로 연결하기
+      </a>
+    </section>
   </main>
+
+  <footer class="footer">
+    <div class="motto">Habits strengthen with age.</div>
+    <div class="copy">UPi학원 ㅣ 031.859.0509 ㅣ Provided by Woody T.</div>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite">홍보 주소가 복사되었습니다</div>
+
+<script>
+(function () {
+  const copyBtn = document.getElementById('copyLinkBtn');
+  const toast = document.getElementById('toast');
+  let timer = null;
+
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(timer);
+    timer = setTimeout(() => toast.classList.remove('show'), 2200);
+  }
+
+  copyBtn.addEventListener('click', function () {
+    const shareUrl = window.location.origin + window.location.pathname;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(shareUrl).then(
+        () => showToast('홍보 주소가 복사되었습니다'),
+        () => fallbackCopy(shareUrl)
+      );
+    } else {
+      fallbackCopy(shareUrl);
+    }
+  });
+
+  function fallbackCopy(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand('copy');
+      showToast('홍보 주소가 복사되었습니다');
+    } catch (e) {
+      showToast('주소창의 링크를 직접 복사해 주세요');
+    }
+    document.body.removeChild(ta);
+  }
+})();
+</script>
 </body>
 </html>
