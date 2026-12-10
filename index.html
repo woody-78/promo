@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+  <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet">
+  <meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
+  <meta name="color-scheme" content="light only">
+  <meta name="theme-color" content="#0F172A">
+  <meta property="og:title" content="UPi학원 모바일 학습 클리닉">
+  <meta property="og:description" content="UPi학원 개인 맞춤형 모바일 오답 보완 리포트 전용 페이지입니다.">
+  <title>UPi학원 모바일 학습 클리닉</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
+  <noscript>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  </noscript>
+  <style>
+    :root {
+      color-scheme: light only;
+      --bg-outer: #E2E8F0;
+      --bg-app: #F8FAFC;
+      --surface: #FFFFFF;
+      --navy-900: #0F172A;
+      --navy-800: #1E293B;
+      --accent: #2563EB;
+      --accent-soft: #EFF6FF;
+      --accent-border: #BFDBFE;
+      --text-main: #0F172A;
+      --text-sub: #475569;
+      --text-muted: #64748B;
+      --border: #E2E8F0;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+      background: var(--bg-outer);
+      color: var(--text-main);
+      font-family: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "SamsungOneKorean", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      word-break: keep-all;
+    }
+
+    .shell {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      min-height: 100dvh;
+      margin: 0 auto;
+      background: var(--bg-app);
+      display: flex;
+      flex-direction: column;
+      padding: calc(18px + var(--safe-top)) 16px calc(22px + var(--safe-bottom));
+      box-shadow: 0 0 40px rgba(15, 23, 42, 0.14);
+    }
+
+    .hero-card {
+      background: linear-gradient(155deg, #0F172A 0%, #1E293B 62%, #1D4ED8 100%);
+      color: #FFFFFF;
+      border-radius: 22px;
+      padding: 28px 22px 24px;
+      text-align: center;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.22);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      top: -60px;
+      right: -60px;
+      width: 190px;
+      height: 190px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.06);
+      pointer-events: none;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #E0F2FE;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 5px 13px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .brand-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #60A5FA;
+      display: inline-block;
+    }
+
+    .hero-title {
+      margin: 0 0 10px;
+      font-size: 24px;
+      font-weight: 900;
+      line-height: 1.32;
+      letter-spacing: -0.03em;
+    }
+
+    .hero-title span {
+      color: #60A5FA;
+    }
+
+    .hero-desc {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.58;
+      color: #CBD5E1;
+      font-weight: 500;
+    }
+
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 16px 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.05);
+    }
+
+    .card-title {
+      margin: 0 0 11px;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--navy-900);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .card-title .dot {
+      color: var(--accent);
+    }
+
+    .step-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #334155;
+    }
+
+    .step-num {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      font-size: 11.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+
+    .step-item strong {
+      color: var(--navy-900);
+      font-weight: 800;
+    }
+
+    .privacy-box {
+      background: #F1F5F9;
+      border: 1px solid #CBD5E1;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 12.2px;
+      line-height: 1.55;
+      color: var(--text-sub);
+      margin-bottom: 14px;
+    }
+
+    .privacy-box strong {
+      color: var(--navy-900);
+      display: block;
+      margin-bottom: 3px;
+      font-size: 12.6px;
+    }
+
+    .contact-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 15px 18px;
+      border-radius: 14px;
+      background: var(--navy-900);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.18);
+      margin-bottom: 16px;
+    }
+
+    .contact-btn span.tel {
+      color: #60A5FA;
+    }
+
+    .footer {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 11.5px;
+      line-height: 1.6;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .footer strong {
+      color: var(--navy-900);
+      font-weight: 800;
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="hero-card">
+      <div class="brand-badge">
+        <span class="brand-dot"></span>
+        <span>UPi ACADEMY CLINIC</span>
+      </div>
+      <h1 class="hero-title"><span>UPi학원</span> 개인 맞춤형<br>모바일 학습 클리닉</h1>
+      <p class="hero-desc">학생별 오답 보완 리포트 및 학습 자료가<br>제공되는 전용 학습 공간입니다.</p>
+    </section>
+
+    <section class="info-card">
+      <h2 class="card-title"><span class="dot">●</span> 리포트 열람 안내</h2>
+      <ol class="step-list">
+        <li class="step-item">
+          <span class="step-num">1</span>
+          <span>카카오톡으로 전달받은 <strong>개인 전용 링크</strong>를 누르면 내 리포트로 바로 연결됩니다.</span>
+        </li>
+        <li class="step-item">
+          <span class="step-num">2</span>
+          <span>화면 하단 버튼 또는 <strong>좌우 스와이프</strong>로 문항별 시선 포인트와 변형 해설을 학습하세요.</span>
+        </li>
+        <li class="step-item">
+          <span class="step-num">3</span>
+          <span>각 문항 하단의 <strong>10초 자가 점검</strong>을 터치해 핵심 근거를 직접 확인하며 마무리하세요.</span>
+        </li>
+      </ol>
+    </section>
+
+    <div class="privacy-box">
+      <strong>개인정보 보호 안내</strong>
+      학생 개인별 학습 기록 보호를 위해 전체 리포트 목록은 공개되지 않으며, 외부 검색엔진 노출이 차단되어 있습니다. 링크를 분실한 경우 학원으로 문의해 주세요.
+    </div>
+
+    <a class="contact-btn" href="tel:031-859-0509">
+      <span>UPi학원 상담 및 문의</span>
+      <span class="tel">031.859.0509</span>
+    </a>
+
+    <footer class="footer">
+      <strong>UPi학원</strong> · 031.859.0509<br>
+      Created by Woody T.
+    </footer>
+  </main>
+</body>
+</html>
