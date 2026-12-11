@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>UPi학원 고등부 영어 — 학부모 공유용 모바일 요약본</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    :root {
+      --navy-950: #061121;
+      --navy-900: #0B1F3A;
+      --blue-800: #153A75;
+      --blue-700: #1D4ED8;
+      --blue-600: #2563EB;
+      --blue-100: #DBEAFE;
+      --blue-50: #EFF6FF;
+      --gold-500: #F59E0B;
+      --gold-400: #FBBF24;
+      --gold-50: #FFFBEB;
+      --slate-900: #0F172A;
+      --slate-700: #334155;
+      --slate-500: #64748B;
+      --slate-200: #E2E8F0;
+      --slate-100: #F1F5F9;
+      --white: #FFFFFF;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      overflow: hidden;
+      font-family: 'Pretendard', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+      background: #0F172A;
+      color: var(--slate-900);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Full-height Vertical Swipe Snap Container */
+    .snap-container {
+      max-width: 460px;
+      height: 100dvh;
+      margin: 0 auto;
+      overflow-y: auto;
+      scroll-snap-type: y mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      background: #F8FAFC;
+      position: relative;
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.35);
+      scrollbar-width: none;
+    }
+
+    .snap-container::-webkit-scrollbar { display: none; }
+
+    .slide {
+      height: 100dvh;
+      min-height: 620px;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      padding: 20px 18px 86px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slide.dark {
+      background: linear-gradient(160deg, var(--navy-950) 0%, var(--navy-900) 52%, var(--blue-800) 100%);
+      color: var(--white);
+    }
+
+    .slide.light {
+      background: linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 45%, #EFF6FF 100%);
+      color: var(--slate-900);
+    }
+
+    .slide.warm {
+      background: linear-gradient(180deg, #FFFFFF 0%, #FFFBEB 100%);
+      color: var(--slate-900);
+    }
+
+    /* Top Page Pill */
+    .slide-top {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+    }
+
+    .pill.gold {
+      background: rgba(245, 158, 11, 0.18);
+      color: var(--gold-400);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+    }
+
+    .pill.blue {
+      background: var(--blue-50);
+      color: var(--blue-700);
+      border: 1px solid var(--blue-100);
+    }
+
+    .pill.navy {
+      background: var(--navy-900);
+      color: var(--gold-400);
+    }
+
+    /* Typography */
+    .slide h1 {
+      font-size: 25px;
+      font-weight: 900;
+      line-height: 1.28;
+      letter-spacing: -0.03em;
+      margin-top: 8px;
+    }
+
+    .slide h1 span { color: var(--gold-400); }
+
+    .slide h2 {
+      font-size: 22px;
+      font-weight: 900;
+      line-height: 1.28;
+      letter-spacing: -0.03em;
+      color: var(--navy-900);
+      margin-top: 6px;
+    }
+
+    .slide.dark h2 { color: var(--white); }
+    .slide h2 span { color: var(--blue-700); }
+    .slide.dark h2 span { color: var(--gold-400); }
+
+    .slide-lead {
+      font-size: 14px;
+      line-height: 1.5;
+      margin-top: 6px;
+      color: var(--slate-700);
+    }
+
+    .slide.dark .slide-lead { color: #DBEAFE; }
+
+    /* Slide 1: Centered Instructor Portrait + Big Numbers */
+    .portrait-circle {
+      width: 96px;
+      height: 112px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 2.5px solid var(--gold-400);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
+      margin: 0 auto 10px;
+      background: radial-gradient(circle at 50% 25%, #2563EB 0%, #0B1F3A 82%);
+      position: relative;
+    }
+
+    .portrait-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 12%;
+      display: block;
+    }
+
+    .avatar-fallback {
+      display: none;
+      position: absolute;
+      inset: 0;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold-400);
+      font-weight: 900;
+      font-size: 26px;
+    }
+
+    .profile-block {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 18px;
+      padding: 14px 14px 12px;
+    }
+
+    .profile-name { font-size: 18px; font-weight: 900; color: #fff; }
+    .profile-name span { color: var(--gold-400); font-size: 13.5px; margin-left: 4px; }
+    .profile-career {
+      margin-top: 7px;
+      font-size: 12.8px;
+      color: #E2E8F0;
+      line-height: 1.55;
+      font-weight: 500;
+    }
+
+    .kpi-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .kpi-box {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      border-radius: 12px;
+      padding: 11px 6px;
+      text-align: center;
+    }
+
+    .kpi-box .num { font-size: 19px; font-weight: 900; color: var(--gold-400); line-height: 1.1; }
+    .kpi-box .lbl { font-size: 11.5px; color: #F1F5F9; margin-top: 4px; font-weight: 700; }
+
+    /* Slide 2: 4-Axis Cards */
+    .axis-2x2 {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      flex: 1;
+      align-content: center;
+      margin: 10px 0;
+    }
+
+    .ax {
+      background: var(--white);
+      border: 1.5px solid var(--blue-100);
+      border-top: 4px solid var(--blue-700);
+      border-radius: 14px;
+      padding: 14px 10px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+      text-align: center;
+    }
+
+    .ax .k { font-size: 11px; font-weight: 900; color: var(--blue-700); }
+    .ax .t { font-size: 15px; font-weight: 900; color: var(--navy-900); margin-top: 4px; }
+    .ax .d { font-size: 12.5px; color: var(--slate-700); margin-top: 5px; line-height: 1.45; }
+
+    .highlight-note {
+      width: 100%;
+      background: var(--navy-900);
+      color: var(--white);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13.2px;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .highlight-note span { color: var(--gold-400); }
+
+    /* Slide 3: D-Day 7-Stage Compact Full-Screen Stack */
+    .dday-list {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 6.5px;
+      flex: 1;
+      justify-content: center;
+      margin: 8px 0;
+    }
+
+    .dday-item {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-left: 4px solid var(--blue-700);
+      border-right: 4px solid var(--blue-700);
+      border-radius: 11px;
+      padding: 8px 10px;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    .dday-item.gold {
+      border-left-color: var(--gold-500);
+      border-right-color: var(--gold-500);
+      background: var(--gold-50);
+    }
+
+    .dday-head {
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--blue-700);
+    }
+
+    .dday-item.gold .dday-head { color: #B45309; }
+    .dday-mat { font-size: 13.2px; font-weight: 900; color: var(--navy-900); margin-top: 1px; }
+    .dday-eff { font-size: 11.8px; color: var(--slate-700); margin-top: 1px; }
+
+    /* Slide 4: CSAT 4-Step Full-Screen */
+    .slogan-box {
+      width: 100%;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 900;
+      color: var(--gold-400);
+      margin-top: 8px;
+    }
+
+    .csat-step-list {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 7.5px;
+      flex: 1;
+      justify-content: center;
+      margin: 8px 0;
+    }
+
+    .cs-row {
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 12px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+
+    .cs-row .badge {
+      display: inline-block;
+      background: var(--gold-500);
+      color: var(--navy-950);
+      font-size: 10.5px;
+      font-weight: 900;
+      padding: 2px 8px;
+      border-radius: 99px;
+      margin-bottom: 3px;
+    }
+
+    .cs-row strong { display: block; font-size: 14.5px; color: #fff; }
+    .cs-row p { font-size: 12.2px; color: #CBD5E1; margin-top: 3px; line-height: 1.4; }
+
+    .tl-bar {
+      width: 100%;
+      display: flex;
+      height: 24px;
+      border-radius: 7px;
+      overflow: hidden;
+      font-size: 10.5px;
+      font-weight: 800;
+    }
+    .tl-seg { display: flex; align-items: center; justify-content: center; color: #fff; }
+
+    /* Slide 5: Location Map & Contact */
+    .map-frame {
+      width: 100%;
+      border: 1.5px solid var(--blue-100);
+      border-radius: 16px;
+      overflow: hidden;
+      background: #FFFFFF;
+      padding: 8px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.07);
+    }
+
+    .addr-card {
+      width: 100%;
+      background: var(--navy-900);
+      color: var(--white);
+      border-radius: 14px;
+      padding: 14px 16px;
+      text-align: center;
+    }
+
+    .addr-card .addr-main { font-size: 14.5px; font-weight: 800; color: #FFFFFF; }
+    .addr-card .addr-tel { font-size: 22px; font-weight: 900; color: var(--gold-400); margin-top: 4px; letter-spacing: 0.03em; }
+    .addr-card .addr-motto { font-size: 12.5px; font-style: italic; color: #93C5FD; margin-top: 6px; }
+
+    /* Swipe Hint */
+    .swipe-cue {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      animation: bounceCue 1.8s infinite;
+    }
+
+    .slide.light .swipe-cue, .slide.warm .swipe-cue { color: var(--slate-500); }
+
+    @keyframes bounceCue {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(4px); }
+    }
+
+    /* Right-side Vertical Page Indicator Dots */
+    .page-dots {
+      position: fixed;
+      right: calc(50% - 220px);
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 900;
+    }
+
+    @media (max-width: 460px) {
+      .page-dots { right: 8px; }
+    }
+
+    .dot-btn {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(148, 163, 184, 0.8);
+      background: rgba(255, 255, 255, 0.55);
+      cursor: pointer;
+      padding: 0;
+      transition: all 0.2s ease;
+    }
+
+    .dot-btn.active {
+      height: 22px;
+      background: var(--gold-500);
+      border-color: var(--gold-500);
+    }
+
+    /* Refined Floating Glassmorphic Bottom Link Tab Dock */
+    .sticky-cta {
+      position: fixed;
+      left: 50%;
+      bottom: 12px;
+      transform: translateX(-50%);
+      width: calc(100% - 24px);
+      max-width: 436px;
+      background: rgba(11, 31, 58, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      padding: 6px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      z-index: 1000;
+      box-shadow: 0 12px 30px rgba(7, 20, 38, 0.36);
+    }
+
+    .cta-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 10px;
+      font-size: 13.5px;
+      font-weight: 900;
+      cursor: pointer;
+      font-family: inherit;
+      letter-spacing: -0.01em;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .cta-btn:active { transform: scale(0.97); }
+
+    .cta-btn.primary {
+      background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+      color: var(--white);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+    }
+
+    .cta-btn.call {
+      background: linear-gradient(135deg, #FBBF24 0%, #F59E0B 100%);
+      color: var(--navy-950);
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 80px;
+      transform: translateX(-50%);
+      background: var(--navy-900);
+      color: #fff;
+      padding: 9px 18px;
+      border-radius: 99px;
+      font-size: 12.5px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      z-index: 1200;
+      white-space: nowrap;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <!-- VERTICAL SWIPE SNAP DECK (5 FULL-SCREEN MOBILE PAGES) -->
+  <div class="snap-container" id="snapDeck">
+    <!-- PAGE 1: 표지 · 강사 · 빅 넘버 -->
+    <section class="slide dark" data-page="0" aria-label="1페이지 메인 소개">
+      <div class="slide-top">
+        <span class="pill gold">UPi학원 고등부 영어 · 1 / 5</span>
+      </div>
+
+      <div>
+        <h1>기출 분석부터 직전 3중 방어까지,<br /><span>내신·수능 1등급</span> 완성 시스템</h1>
+        <p class="slide-lead">내신 1:1 전방위 관리(70%) × 수능 Highlight 전략(30%)</p>
+      </div>
+
+      <div class="profile-block">
+        <div class="portrait-circle">
+          <img
+            src="https://drive.google.com/thumbnail?id=18oF90klaYnRR5hqgpO9jBYAcYqdNmxZk&sz=w1000"
+            alt="이성준 강사 (Woody T.)"
+            referrerpolicy="no-referrer"
+            onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+          />
+          <div class="avatar-fallback">WT</div>
+        </div>
+        <div class="profile-name">이성준 강사 <span>Woody T.</span></div>
+        <div class="profile-career">
+          고등부 영어 전문 지도 <strong>17년</strong> · 입시컨설팅 <strong>9년</strong><br />
+          진로·학습·입시 코칭 강사 · (전) 이투스 교재 검토단
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-box"><div class="num">1%</div><div class="lbl">누수 ZERO 관리</div></div>
+        <div class="kpi-box"><div class="num">3중 방어</div><div class="lbl">D-1 적중 피드백</div></div>
+        <div class="kpi-box"><div class="num">+12~18점</div><div class="lbl">수능 6주 도약</div></div>
+      </div>
+
+      <div class="swipe-cue">위로 스와이프하여 다음 페이지 보기 ▾</div>
+    </section>
+
+    <!-- PAGE 2: 내신 70% — 4축 기본 루틴 -->
+    <section class="slide light" data-page="1" aria-label="2페이지 내신 4축 관리">
+      <div class="slide-top">
+        <span class="pill blue">PART 01 · 내신 70% · 2 / 5</span>
+      </div>
+
+      <div>
+        <h2><span>1% 누수 없는</span><br />전방위 내신 4축 기본 루틴</h2>
+        <p class="slide-lead">수업만 듣고 끝나는 학원이 아니라,<br />클리닉·복습·과제로 완벽히 잠급니다.</p>
+      </div>
+
+      <div class="axis-2x2">
+        <div class="ax">
+          <div class="k">AXIS 01</div>
+          <div class="t">기출 분석 적중 해설</div>
+          <div class="d">학교별 출제 기조에 맞춘 정밀 본문·모의고사 해설</div>
+        </div>
+        <div class="ax">
+          <div class="k">AXIS 02</div>
+          <div class="t">1:1 영어 전담 클리닉</div>
+          <div class="d">대면 구두테스트 및 취약 구문 1:1 질의응답</div>
+        </div>
+        <div class="ax">
+          <div class="k">AXIS 03</div>
+          <div class="t">자체 복습 문제 검증</div>
+          <div class="d">당일 진도 자체 제작 문항 풀이 및 즉시 확인</div>
+        </div>
+        <div class="ax">
+          <div class="k">AXIS 04</div>
+          <div class="t">온/오프라인 과제 관리</div>
+          <div class="d">누적 오답 이력 관리 및 빈틈없는 완수 추적</div>
+        </div>
+      </div>
+
+      <div class="highlight-note">
+        <span>Lv.1~Lv.4 단계별 자체 제작 문제</span>부터<br />
+        <span>모바일 오답 리포트 · D-1 3중 방어</span>까지 1:1 맞춤 제공
+      </div>
+
+      <div class="swipe-cue">위로 스와이프하여 D-Day 로드맵 보기 ▾</div>
+    </section>
+
+    <!-- PAGE 3: 내신 70% — D-Day 7단계 로드맵 -->
+    <section class="slide warm" data-page="2" aria-label="3페이지 내신 D-Day 7단계">
+      <div class="slide-top">
+        <span class="pill navy">D-DAY 7단계 · 1:1 파이널 · 3 / 5</span>
+      </div>
+
+      <div>
+        <h2>시험일 기준 <span>내신 7단계 로드맵</span></h2>
+      </div>
+
+      <div class="dday-list">
+        <div class="dday-item">
+          <div class="dday-head">1단계 · D-9주~D-7주 (착수·기반)</div>
+          <div class="dday-mat">교과서 원천자료 · Daily(Word·E-Clinic·Progress)</div>
+          <div class="dday-eff">기출 해설 + 1:1 구두테스트 + 자체 복습·과제</div>
+        </div>
+        <div class="dday-item">
+          <div class="dday-head">2단계 · D-7주~D-4주 (심화·확장)</div>
+          <div class="dday-mat">모의고사 원천자료 · 직독직해/구문/스토리텔링</div>
+          <div class="dday-eff">전 범위 정밀 분석 및 고난도 변별 문항 훈련</div>
+        </div>
+        <div class="dday-item">
+          <div class="dday-head">3단계 · D-4주~D-2.5주 (위계별 정복)</div>
+          <div class="dday-mat">Lv.1~Lv.4 단계별 학교 적중 자체 제작 문제</div>
+          <div class="dday-eff">간접쓰기·복수어법·킬러 빈칸·조건부 영작 보완</div>
+        </div>
+        <div class="dday-item">
+          <div class="dday-head">4단계 · D-2.5주~D-1주 (초적중 실전)</div>
+          <div class="dday-mat">Final Pinpoint Test A~D &amp; Final Check 1지문 1P</div>
+          <div class="dday-eff">출제자 페르소나 실전 모의 4회 + 전수 최종 정리</div>
+        </div>
+        <div class="dday-item gold">
+          <div class="dday-head">5~6단계 · D-9일~D-2일 (모바일 오답 &amp; 합본·플랜)</div>
+          <div class="dday-mat">모바일 오답 리포트 · 1:1 오답 합본 · 직전 플랜</div>
+          <div class="dday-eff">시선 포인트·10초 점검·메타인지 TOP 5·RULE 3</div>
+        </div>
+        <div class="dday-item gold">
+          <div class="dday-head">7단계 · D-1 &amp; D+7 (직전 3중 방어 &amp; 사후 분석)</div>
+          <div class="dday-mat">D-1 4~5시간 1~3차 적중 테스트 × 30~40분 피드백</div>
+          <div class="dday-eff">실수 ZERO 완성 + 시험 후 기출 분석·비전 상담</div>
+        </div>
+      </div>
+
+      <div class="swipe-cue">위로 스와이프하여 수능 전략 보기 ▾</div>
+    </section>
+
+    <!-- PAGE 4: 수능 30% — Highlight 전략 4단계 -->
+    <section class="slide dark" data-page="3" aria-label="4페이지 수능 Highlight 전략">
+      <div class="slide-top">
+        <span class="pill gold">PART 02 · 수능 30% · 4 / 5</span>
+      </div>
+
+      <div>
+        <h2>수능 <span>Highlight 전략 풀이</span><br />기초~완성 4단계</h2>
+        <div class="slogan-box">“필자는 Highlight로 요지를 말한다 — 수능 1등급은 전략입니다.”</div>
+      </div>
+
+      <div class="csat-step-list">
+        <div class="cs-row">
+          <span class="badge">STEP 1 · 시간·청해</span>
+          <strong>70분 4파트 고정 &amp; 듣기 37점 만점</strong>
+          <p>탈(脫)받아쓰기 클래스카드 주 5일(6/6/5문항, 30분 이내)</p>
+        </div>
+        <div class="cs-row">
+          <span class="badge">STEP 2 · 독해 원리</span>
+          <strong>자기속도 독해 × 징검다리 밑줄 풀이</strong>
+          <p>강조점 정독 · 부연 속독 · 선지 대조 시 밑줄 즉시 회귀</p>
+        </div>
+        <div class="cs-row">
+          <span class="badge">STEP 3 · 풀이 도구</span>
+          <strong>Key Words 4대 축 &amp; 영문법 TOP 5</strong>
+          <p>요지 4원칙·10대 구조·Highlight·오답 6원칙 + 핵심 어법 5</p>
+        </div>
+        <div class="cs-row">
+          <span class="badge">STEP 4 · 킬러 완성</span>
+          <strong>Part 4 킬러 정복 &amp; 70분 풀타임 실전</strong>
+          <p>독해 정확성 +20~25%p · 속도 25~30%↓ · +12~18점 도약</p>
+        </div>
+      </div>
+
+      <div class="tl-bar" aria-label="70분 4파트 시간 배분">
+        <div class="tl-seg" style="width:33%;background:#2563EB;">P1 듣기 23분</div>
+        <div class="tl-seg" style="width:14%;background:#0EA5E9;">P2 10</div>
+        <div class="tl-seg" style="width:23%;background:#6366F1;">P3 16분</div>
+        <div class="tl-seg" style="width:23%;background:#F59E0B;color:#061121;">P4 16분</div>
+        <div class="tl-seg" style="width:7%;background:#475569;">5</div>
+      </div>
+
+      <div class="swipe-cue">위로 스와이프하여 오시는 길 보기 ▾</div>
+    </section>
+
+    <!-- PAGE 5: 오시는 길 (평면 약도 SVG) & 상담 안내 -->
+    <section class="slide light" data-page="4" aria-label="5페이지 오시는 길 및 상담">
+      <div class="slide-top">
+        <span class="pill blue">LOCATION · 오시는 길 · 5 / 5</span>
+      </div>
+
+      <div>
+        <h2><span>UPi학원 고등부</span> 평면 약도 (N ↑)</h2>
+        <p class="slide-lead">덕정사거리 · 덕정역(1호선) 인근 금강프라자 3층</p>
+      </div>
+
+      <div class="map-frame">
+        <svg viewBox="0 0 340 165" style="width:100%;height:auto;display:block;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="UPi학원 위치 약도 - 경기도 양주시 회정로 114 금강프라자 3층">
+          <rect width="340" height="165" fill="#F8FAFC" rx="6" />
+          <rect x="10" y="10" width="96" height="46" rx="4" fill="#EFF6FF" />
+          <rect x="228" y="10" width="102" height="46" rx="4" fill="#EFF6FF" />
+          <rect x="10" y="84" width="118" height="70" rx="4" fill="#F1F5F9" />
+          <rect x="176" y="88" width="154" height="66" rx="4" fill="#F1F5F9" />
+
+          <path d="M 6 64 L 162 68 L 334 82" stroke="#CBD5E1" stroke-width="20" stroke-linecap="round" fill="none" />
+          <path d="M 6 64 L 162 68 L 334 82" stroke="#FFFFFF" stroke-width="1.4" stroke-dasharray="6 5" fill="none" />
+          <path d="M 162 4 L 162 161" stroke="#CBD5E1" stroke-width="18" stroke-linecap="round" fill="none" />
+          <path d="M 162 4 L 162 161" stroke="#FFFFFF" stroke-width="1.4" stroke-dasharray="6 5" fill="none" />
+
+          <rect x="200" y="63" width="44" height="15" rx="7.5" fill="#1D4ED8" />
+          <text x="222" y="73.5" text-anchor="middle" fill="#FFFFFF" font-size="8.2" font-weight="800">화합로</text>
+          <rect x="142" y="138" width="40" height="15" rx="7.5" fill="#1D4ED8" />
+          <text x="162" y="148.5" text-anchor="middle" fill="#FFFFFF" font-size="8.2" font-weight="800">회정로</text>
+
+          <circle cx="162" cy="68" r="7.5" fill="#0B1F3A" stroke="#FFFFFF" stroke-width="2" />
+          <rect x="172" y="45" width="52" height="14" rx="3.5" fill="#0B1F3A" />
+          <text x="198" y="55" text-anchor="middle" fill="#FFFFFF" font-size="7.6" font-weight="800">덕정사거리</text>
+
+          <rect x="12" y="19" width="84" height="24" rx="5" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.5" />
+          <circle cx="25" cy="31" r="6.5" fill="#1D4ED8" />
+          <text x="25" y="33.8" text-anchor="middle" fill="#FFFFFF" font-size="7.5" font-weight="900">1</text>
+          <text x="62" y="34" text-anchor="middle" fill="#0B1F3A" font-size="8.6" font-weight="800">덕정역(1호선)</text>
+
+          <rect x="64" y="79" width="80" height="20" rx="4" fill="#FFFFFF" stroke="#64748B" stroke-width="1" />
+          <text x="104" y="92" text-anchor="middle" fill="#1E293B" font-size="7.6" font-weight="700">하나로마트 회천농협</text>
+
+          <rect x="188" y="16" width="70" height="21" rx="4" fill="#FFFFFF" stroke="#64748B" stroke-width="1" />
+          <text x="223" y="29.5" text-anchor="middle" fill="#1E293B" font-size="8.2" font-weight="700">덕정중학교</text>
+
+          <rect x="260" y="98" width="70" height="21" rx="4" fill="#FFFFFF" stroke="#64748B" stroke-width="1" />
+          <text x="295" y="111.5" text-anchor="middle" fill="#1E293B" font-size="8.2" font-weight="700">덕정고등학교</text>
+
+          <rect x="52" y="112" width="66" height="21" rx="4" fill="#FFFFFF" stroke="#64748B" stroke-width="1" />
+          <text x="85" y="125.5" text-anchor="middle" fill="#1E293B" font-size="8.2" font-weight="700">한국아파트</text>
+
+          <circle cx="162" cy="114" r="11" fill="#F59E0B" opacity="0.28" />
+          <circle cx="162" cy="114" r="5.5" fill="#F59E0B" stroke="#0B1F3A" stroke-width="1.6" />
+          <rect x="174" y="98" width="82" height="30" rx="5.5" fill="#0B1F3A" stroke="#F59E0B" stroke-width="1.6" />
+          <text x="215" y="111" text-anchor="middle" fill="#FBBF24" font-size="8.8" font-weight="900">UPi학원</text>
+          <text x="215" y="122.5" text-anchor="middle" fill="#FFFFFF" font-size="7.4" font-weight="700">금강프라자 3F</text>
+
+          <circle cx="316" cy="24" r="11" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
+          <text x="316" y="27.5" text-anchor="middle" fill="#0B1F3A" font-size="9" font-weight="900">N</text>
+          <polygon points="316,14 313,19.5 319,19.5" fill="#1D4ED8" />
+        </svg>
+      </div>
+
+      <div class="addr-card">
+        <div class="addr-main">경기도 양주시 회정로 114 금강프라자 3층</div>
+        <div class="addr-tel">031.859.0509</div>
+        <div class="addr-motto">“Habits strengthen with age.”</div>
+      </div>
+
+      <div class="swipe-cue">아래 탭에서 체험 허브 · 전화 연결 바로 이용 ▴</div>
+    </section>
+  </div>
+
+  <!-- RIGHT PAGE INDICATOR DOTS -->
+  <div class="page-dots" id="pageDots" aria-label="페이지 이동">
+    <button type="button" class="dot-btn active" data-goto="0" aria-label="1페이지"></button>
+    <button type="button" class="dot-btn" data-goto="1" aria-label="2페이지"></button>
+    <button type="button" class="dot-btn" data-goto="2" aria-label="3페이지"></button>
+    <button type="button" class="dot-btn" data-goto="3" aria-label="4페이지"></button>
+    <button type="button" class="dot-btn" data-goto="4" aria-label="5페이지"></button>
+  </div>
+
+  <!-- REFINED FLOATING PILL CTA DOCK -->
+  <nav class="sticky-cta" aria-label="빠른 상담 및 체험 이동">
+    <button type="button" class="cta-btn primary" id="openExperienceBtn">체험 페이지 바로 보기</button>
+    <a class="cta-btn call" href="tel:031-859-0509">031.859.0509</a>
+  </nav>
+
+  <div class="toast" id="toastMsg">체험 페이지로 이동합니다.</div>
+
+  <script>
+    (function () {
+      // 체험 페이지 주소 (같은 폴더 배포 시 그대로 사용 / 외부 도메인 배포 시 https://... 전체 주소 입력)
+      const EXPERIENCE_URL = 'https://woody-promo.pages.dev/upi-interactive-hub-3pages-mobile';
+      const deck = document.getElementById('snapDeck');
+      const slides = Array.from(deck.querySelectorAll('.slide'));
+      const dots = Array.from(document.querySelectorAll('.dot-btn'));
+      const expBtn = document.getElementById('openExperienceBtn');
+      const toast = document.getElementById('toastMsg');
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => toast.classList.remove('show'), 2200);
+      }
+
+      // Update active dot on scroll
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const idx = Number(entry.target.dataset.page);
+              dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+            }
+          });
+        }, { root: deck, threshold: 0.55 });
+        slides.forEach((s) => io.observe(s));
+      }
+
+      // Click dots to jump smoothly
+      dots.forEach((dot) => {
+        dot.addEventListener('click', () => {
+          const idx = Number(dot.dataset.goto);
+          if (slides[idx]) slides[idx].scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      // Open mobile-optimized experience hub
+      if (expBtn) {
+        expBtn.addEventListener('click', () => {
+          try {
+            if (window.location && /^(https?|file):/.test(window.location.protocol)) {
+              window.location.href = new URL(EXPERIENCE_URL, window.location.href).href;
+              return;
+            }
+          } catch (e) {}
+          showToast('배포 환경에서 체험 페이지(' + EXPERIENCE_URL + ')로 바로 이동합니다.');
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
