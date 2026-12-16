@@ -1,0 +1,1484 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>UPi 학원 | 고1 기말 직후 예비 고2 비전 가이드 (모바일)</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    :root {
+      --navy: #0B1F3A;
+      --navy-mid: #16335B;
+      --blue: #1D56A5;
+      --blue-light: #3B82F6;
+      --blue-bg: #EFF6FF;
+      --blue-border: #BFDBFE;
+      --teal: #0F766E;
+      --teal-light: #14B8A6;
+      --teal-bg: #F0FDFA;
+      --teal-border: #99F6E4;
+      --amber: #B45309;
+      --amber-light: #F59E0B;
+      --amber-bg: #FFFBEB;
+      --amber-border: #FDE68A;
+      --rose: #BE123C;
+      --rose-bg: #FFF1F2;
+      --rose-border: #FECDD3;
+      --slate-900: #0F172A;
+      --slate-700: #334155;
+      --slate-500: #64748B;
+      --slate-300: #CBD5E1;
+      --slate-200: #E2E8F0;
+      --slate-100: #F1F5F9;
+      --bg-surface: #F8FAFC;
+      --white: #FFFFFF;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: 'Pretendard', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif;
+      background: #0F172A;
+      color: var(--slate-900);
+      letter-spacing: -0.02em;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Mobile Frame Container (390px~430px Optimized) */
+    .app-shell {
+      position: relative;
+      width: 100%;
+      max-width: 430px;
+      height: 100vh;
+      height: 100dvh;
+      margin: 0 auto;
+      background: var(--bg-surface);
+      overflow: hidden;
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Top Fixed Progress & Nav Bar */
+    .top-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      padding: calc(10px + var(--safe-top)) 16px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+
+    .progress-track {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3.5px;
+      background: rgba(148, 163, 184, 0.25);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 7.7%;
+      background: linear-gradient(90deg, var(--blue-light), var(--teal-light));
+      transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .top-pill {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: rgba(15, 23, 42, 0.72);
+      color: var(--white);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .toc-btn {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      font-family: inherit;
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--navy);
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.1);
+      cursor: pointer;
+    }
+
+    /* Snap Scroll Viewport */
+    .snap-container {
+      width: 100%;
+      height: 100%;
+      overflow-y: scroll;
+      overflow-x: hidden;
+      scroll-snap-type: y mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .snap-container::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* Individual Full-Screen Slide */
+    .slide {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      padding: calc(46px + var(--safe-top)) 18px calc(18px + var(--safe-bottom));
+      background: var(--bg-surface);
+    }
+
+    .slide-content {
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .slide-inner {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(8px, 1.5vh, 13px);
+      transform-origin: top center;
+    }
+
+    /* ==================== COVER & DIVIDER THEMES ==================== */
+    .slide-cover {
+      background: radial-gradient(circle at 88% 12%, #1E477A 0%, #0B1F3A 56%, #071426 100%);
+      color: var(--white);
+    }
+
+    .slide-divider {
+      color: var(--white);
+    }
+
+    .div-p1 { background: linear-gradient(155deg, #0B1F3A 0%, #1D4E89 100%); }
+    .div-p2 { background: linear-gradient(155deg, #083344 0%, #0F766E 100%); }
+    .div-p3 { background: linear-gradient(155deg, #1E1B4B 0%, #1D56A5 100%); }
+    .div-p4 { background: linear-gradient(155deg, #451A03 0%, #B45309 100%); }
+
+    /* Cover Elements */
+    .cover-badge {
+      display: inline-flex;
+      align-self: flex-start;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.22);
+      border: 1px solid rgba(147, 197, 253, 0.4);
+      color: #BFDBFE;
+      font-size: clamp(11px, 2.9vw, 12px);
+      font-weight: 700;
+    }
+
+    .cover-title {
+      font-size: clamp(24px, 6.8vw, 30px);
+      font-weight: 900;
+      line-height: 1.24;
+      color: var(--white);
+    }
+
+    .cover-title .accent {
+      color: #60A5FA;
+    }
+
+    .cover-sub {
+      font-size: clamp(12.5px, 3.3vw, 14px);
+      color: #CBD5E1;
+      line-height: 1.52;
+    }
+
+    .cover-visual {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 10px 12px;
+    }
+
+    .cover-index {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .cover-index-item {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 11px;
+      padding: 9px 10px;
+      text-align: left;
+      color: var(--white);
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .cover-index-item:active {
+      transform: scale(0.97);
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .ci-num {
+      display: block;
+      font-size: 10px;
+      font-weight: 800;
+      color: #93C5FD;
+      letter-spacing: 0.04em;
+      margin-bottom: 2px;
+    }
+
+    .ci-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    /* Part Divider Elements */
+    .divider-tag {
+      display: inline-flex;
+      align-self: flex-start;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+    }
+
+    .divider-big-num {
+      font-size: clamp(46px, 14vw, 62px);
+      font-weight: 900;
+      line-height: 1;
+      color: rgba(255, 255, 255, 0.22);
+      margin-bottom: -8px;
+    }
+
+    .divider-title {
+      font-size: clamp(23px, 6.5vw, 28px);
+      font-weight: 900;
+      line-height: 1.26;
+    }
+
+    .divider-quote {
+      font-size: clamp(13px, 3.5vw, 15px);
+      color: rgba(255, 255, 255, 0.9);
+      line-height: 1.5;
+      padding-left: 12px;
+      border-left: 3px solid rgba(255, 255, 255, 0.65);
+    }
+
+    .divider-sublist {
+      background: rgba(0, 0, 0, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 13px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .divider-sublist-head {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: rgba(255, 255, 255, 0.72);
+      letter-spacing: 0.05em;
+    }
+
+    .divider-subitem {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .divider-subitem span {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.2);
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    /* ==================== CONTENT SLIDE COMPONENTS ==================== */
+    .hierarchy-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .h-major {
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    .h-major.teal { background: var(--teal); }
+    .h-major.blue { background: var(--blue); }
+    .h-major.amber { background: var(--amber); }
+
+    .h-mid {
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--blue-bg);
+      color: var(--blue);
+      border: 1px solid var(--blue-border);
+    }
+
+    .h-mid.teal { background: var(--teal-bg); color: var(--teal); border-color: var(--teal-border); }
+    .h-mid.amber { background: var(--amber-bg); color: var(--amber); border-color: var(--amber-border); }
+
+    .slide-h2 {
+      font-size: clamp(18.5px, 5.1vw, 22px);
+      font-weight: 900;
+      color: var(--navy);
+      line-height: 1.28;
+    }
+
+    .slide-lead {
+      font-size: clamp(12px, 3.2vw, 13.2px);
+      color: var(--slate-500);
+      font-weight: 600;
+      line-height: 1.45;
+    }
+
+    /* Clean Cards */
+    .card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: 13px;
+      padding: clamp(10px, 1.7vh, 13px) 13px;
+      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+    }
+
+    .card-soft-blue {
+      background: var(--blue-bg);
+      border-color: var(--blue-border);
+    }
+
+    .card-soft-teal {
+      background: var(--teal-bg);
+      border-color: var(--teal-border);
+    }
+
+    .card-soft-amber {
+      background: var(--amber-bg);
+      border-color: var(--amber-border);
+    }
+
+    .card-soft-rose {
+      background: var(--rose-bg);
+      border-color: var(--rose-border);
+    }
+
+    .minor-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--blue);
+      margin-bottom: 3px;
+    }
+
+    .minor-tag.teal { color: var(--teal); }
+    .minor-tag.amber { color: var(--amber); }
+    .minor-tag.rose { color: var(--rose); }
+    .minor-tag.navy { color: var(--navy); }
+
+    .card-title {
+      font-size: clamp(13.5px, 3.6vw, 14.8px);
+      font-weight: 800;
+      color: var(--slate-900);
+      line-height: 1.32;
+      margin-bottom: 4px;
+    }
+
+    .card-text {
+      font-size: clamp(12px, 3.2vw, 13px);
+      color: var(--slate-700);
+      line-height: 1.48;
+    }
+
+    .card-text strong {
+      color: var(--navy);
+      font-weight: 800;
+    }
+
+    /* 2-Column Compact Grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+    }
+
+    .grid-2 .card {
+      padding: 10px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    /* Subject Mini Row */
+    .subj-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+
+    .subj-pill {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: 11px;
+      padding: 9px 8px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
+
+    .subj-pill-name {
+      font-size: 12.5px;
+      font-weight: 900;
+      color: var(--navy);
+      margin-bottom: 2px;
+    }
+
+    .subj-pill-key {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--blue);
+      background: var(--blue-bg);
+      padding: 2px 6px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+
+    .subj-pill-desc {
+      font-size: 11px;
+      color: var(--slate-700);
+      line-height: 1.38;
+    }
+
+    /* Comparison Cards */
+    .comp-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .comp-card {
+      border-radius: 12px;
+      padding: 10px 12px;
+      border: 1px solid var(--slate-200);
+      background: var(--white);
+    }
+
+    .comp-card.best {
+      background: linear-gradient(135deg, #0B1F3A 0%, #163C6D 100%);
+      border-color: var(--navy);
+      color: var(--white);
+      box-shadow: 0 8px 20px rgba(11, 31, 58, 0.22);
+    }
+
+    .comp-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+
+    .comp-badge {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .cb-warn { background: var(--rose-bg); color: var(--rose); }
+    .cb-mid { background: var(--slate-100); color: var(--slate-500); }
+    .cb-best { background: #38BDF8; color: #082F49; }
+
+    .comp-card.best .card-title { color: var(--white); margin-bottom: 4px; }
+    .comp-card.best .card-text { color: #E2E8F0; }
+    .comp-card.best .card-text strong { color: #7DD3FC; }
+
+    /* Vertical Timeline (Slide 12) */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: relative;
+      padding-left: 14px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 5px;
+      top: 12px;
+      bottom: 12px;
+      width: 2px;
+      background: linear-gradient(180deg, var(--navy), var(--blue), var(--teal), var(--amber));
+      border-radius: 2px;
+    }
+
+    .tl-item {
+      position: relative;
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: 11px;
+      padding: 9px 11px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .tl-item::before {
+      content: "";
+      position: absolute;
+      left: -13px;
+      top: 14px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--navy);
+      border: 2px solid var(--white);
+      box-shadow: 0 0 0 1.5px var(--navy);
+    }
+
+    .tl-item.t2::before { background: var(--blue); box-shadow: 0 0 0 1.5px var(--blue); }
+    .tl-item.t3::before { background: var(--teal); box-shadow: 0 0 0 1.5px var(--teal); }
+    .tl-item.t4::before { background: var(--amber); box-shadow: 0 0 0 1.5px var(--amber); }
+
+    .tl-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2px;
+    }
+
+    .tl-step {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--blue);
+    }
+
+    .tl-term {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--slate-100);
+      color: var(--navy);
+    }
+
+    /* Interactive Checklist (Slide 13) */
+    .check-group {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .check-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+      background: var(--white);
+      border: 1.5px solid var(--slate-200);
+      border-radius: 11px;
+      padding: 9px 11px;
+      font-family: inherit;
+      font-size: 12.2px;
+      font-weight: 600;
+      color: var(--slate-900);
+      line-height: 1.38;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .check-btn.checked {
+      background: var(--teal-bg);
+      border-color: var(--teal);
+      color: var(--navy);
+    }
+
+    .check-box {
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      border: 2px solid var(--slate-300);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 900;
+      color: transparent;
+      background: var(--white);
+      transition: all 0.18s ease;
+    }
+
+    .check-btn.checked .check-box {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: var(--white);
+    }
+
+    .check-status {
+      text-align: center;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--teal);
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: var(--teal-bg);
+      border: 1px solid var(--teal-border);
+    }
+
+    /* Closing Banner */
+    .closing-banner {
+      background: var(--navy);
+      color: var(--white);
+      border-radius: 13px;
+      padding: 12px 14px;
+    }
+
+    .closing-banner p {
+      font-size: 12px;
+      line-height: 1.5;
+      color: #E2E8F0;
+    }
+
+    .closing-banner strong {
+      color: #7DD3FC;
+    }
+
+    .closing-foot {
+      margin-top: 8px;
+      padding-top: 7px;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10.8px;
+      font-weight: 700;
+      color: #93C5FD;
+    }
+
+    .btn-top {
+      background: rgba(255, 255, 255, 0.16);
+      color: var(--white);
+      border: none;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 10.5px;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    /* Bottom Swipe Cue */
+    .swipe-cue {
+      flex-shrink: 0;
+      padding-top: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--slate-500);
+    }
+
+    .slide-cover .swipe-cue,
+    .slide-divider .swipe-cue {
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .swipe-arrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      animation: bounceY 1.8s infinite;
+    }
+
+    @keyframes bounceY {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(3px); }
+    }
+
+    /* TOC Drawer Modal */
+    .toc-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: flex-end;
+    }
+
+    .toc-overlay.open {
+      display: flex;
+    }
+
+    .toc-sheet {
+      width: 100%;
+      max-height: 78dvh;
+      background: var(--white);
+      border-radius: 20px 20px 0 0;
+      padding: 16px 18px calc(20px + var(--safe-bottom));
+      overflow-y: auto;
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    .toc-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--slate-200);
+      margin-bottom: 10px;
+    }
+
+    .toc-title {
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--navy);
+    }
+
+    .toc-close {
+      background: var(--slate-100);
+      border: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--slate-700);
+      cursor: pointer;
+    }
+
+    .toc-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .toc-item {
+      width: 100%;
+      text-align: left;
+      background: var(--bg-surface);
+      border: 1px solid var(--slate-200);
+      border-radius: 9px;
+      padding: 8px 11px;
+      font-family: inherit;
+      font-size: 12.2px;
+      font-weight: 700;
+      color: var(--slate-700);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .toc-item.is-part {
+      background: var(--navy);
+      color: var(--white);
+      border-color: var(--navy);
+      margin-top: 4px;
+    }
+
+    .toc-item.active {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 1.5px var(--blue);
+    }
+
+    .toc-page {
+      font-size: 10.5px;
+      opacity: 0.75;
+    }
+
+    /* SVG responsive safety */
+    svg {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Fixed Progress & Controls -->
+    <div class="top-bar">
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="top-pill" id="slideCounter">01 / 13 · 전체 표지</div>
+      <button class="toc-btn" id="openTocBtn" type="button">☰ 목차</button>
+    </div>
+
+    <!-- Snap Scroll Slides -->
+    <main class="snap-container" id="snapContainer">
+
+      <!-- ==================== SLIDE 01: 전체 표지 ==================== -->
+      <section class="slide slide-cover" data-idx="0" data-label="전체 표지">
+        <div class="slide-content">
+          <div class="slide-inner">
+            <span class="cover-badge">2027학년도 고2 내신·수능 비젼 제시</span>
+            <h1 class="cover-title">
+              시험은 끝났다.<br />
+              <span class="accent">진짜 반전</span>은 지금부터.
+            </h1>
+            <p class="cover-sub">
+              고1의 끝이 아닌 <strong>고2 등급 반전과 진로 설계</strong>의 출발선.<br/>
+              <strong>1:1 오답 리포트&클리닉</strong>과 <strong>수능 Highlight 전략</strong>이 다가올 2년을 바꿉니다.
+            </p>
+
+            <!-- Bespoke Cover Trajectory SVG -->
+            <div class="cover-visual">
+              <svg viewBox="0 0 340 105" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="고1 기말에서 고2 도약 궤적">
+                <defs>
+                  <linearGradient id="covGrad" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#60A5FA" />
+                    <stop offset="55%" stop-color="#2DD4BF" />
+                    <stop offset="100%" stop-color="#FBBF24" />
+                  </linearGradient>
+                </defs>
+                <line x1="20" y1="80" x2="320" y2="80" stroke="rgba(255,255,255,0.16)" stroke-width="1" />
+                <path d="M 24 72 C 88 70, 128 52, 185 40 C 238 29, 278 20, 314 14" fill="none" stroke="url(#covGrad)" stroke-width="3.5" stroke-linecap="round" />
+                <circle cx="24" cy="72" r="4.5" fill="#60A5FA" />
+                <circle cx="132" cy="52" r="4.5" fill="#38BDF8" />
+                <circle cx="230" cy="30" r="4.5" fill="#2DD4BF" />
+                <circle cx="314" cy="14" r="5.5" fill="#FBBF24" />
+                <text x="24" y="95" font-size="9.5" font-weight="700" fill="#93C5FD">기말 직후</text>
+                <text x="132" y="95" text-anchor="middle" font-size="9.5" font-weight="700" fill="#BAE6FD">1:1 클리닉</text>
+                <text x="230" y="95" text-anchor="middle" font-size="9.5" font-weight="700" fill="#99F6E4">겨울 특강</text>
+                <text x="316" y="95" text-anchor="end" font-size="9.5" font-weight="800" fill="#FDE68A">고2 반전</text>
+              </svg>
+            </div>
+
+            <!-- 4 Major Parts Quick Jump -->
+            <div class="cover-index">
+              <button class="cover-index-item" type="button" onclick="goToSlide(1)">
+                <span class="ci-num">PART 01</span>
+                <span class="ci-label">현실 진단 &amp; 골든타임</span>
+              </button>
+              <button class="cover-index-item" type="button" onclick="goToSlide(4)">
+                <span class="ci-num">PART 02</span>
+                <span class="ci-label">수능·대입·진로 빅픽처</span>
+              </button>
+              <button class="cover-index-item" type="button" onclick="goToSlide(7)">
+                <span class="ci-num">PART 03</span>
+                <span class="ci-label">왜 Woody T.인가?</span>
+              </button>
+              <button class="cover-index-item" type="button" onclick="goToSlide(10)">
+                <span class="ci-num">PART 04</span>
+                <span class="ci-label">4단계 로드맵 &amp; 체크</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="swipe-cue">
+          <span>UPi 학원 · Created by Woody T.</span>
+          <span class="swipe-arrow">위로 스와이프 ↓</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 02: PART 01 중간 표지 ==================== -->
+      <section class="slide slide-divider div-p1" data-idx="1" data-label="PART 01 표지">
+        <div class="slide-content">
+          <div class="slide-inner">
+            <div class="divider-big-num">01</div>
+            <h2 class="divider-title">현실 진단과<br />시험 직후 골든타임</h2>
+            <p class="divider-quote">
+              고1 시험 점수는 너의 한계를 정하는 '판결문'이 아니라,<br />
+              고2 반전을 여는 가장 정확한 '진단표'다.
+            </p>
+            <div class="divider-sublist">
+              <div class="divider-subitem"><span>1-1</span> 시험 직후 4주, 격차가 갈리는 성장 곡선</div>
+              <div class="divider-subitem"><span>1-2</span> 고1 '탐색전'에서 고2 '실전'으로의 전환</div>
+            </div>
+          </div>
+        </div>
+        <div class="swipe-cue">
+          <span>PART 01 · 현실 진단</span>
+          <span class="swipe-arrow">다음 장 ↓</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 03: PART 01 > 1-1 ==================== -->
+      <section class="slide" data-idx="2" data-label="1-1 골든타임 곡선">
+        <div class="slide-content">
+          <div class="slide-inner">
+            <h2 class="slide-h2">시험 직후 4주, 격차가 갈리는 골든타임</h2>
+            <p class="slide-lead">멈추면 리셋되고, 이어가면 실력이 복리로 쌓입니다.</p>
+
+            <!-- Mobile-Optimized Zero-Overlap Growth Curve SVG -->
+            <div class="card" style="padding: 10px 10px 8px;">
+              <svg viewBox="0 0 340 165" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="시험 직후 골든타임 성장 곡선">
+                <rect x="28" y="10" width="298" height="122" rx="8" fill="#F8FAFC" stroke="#E2E8F0" />
+                <rect x="78" y="10" width="84" height="122" fill="#EFF6FF" />
+                <text x="120" y="24" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1D56A5">직후 4주 골든타임</text>
+                <line x1="28" y1="50" x2="326" y2="50" stroke="#E2E8F0" stroke-dasharray="3 3" />
+                <line x1="28" y1="90" x2="326" y2="90" stroke="#E2E8F0" stroke-dasharray="3 3" />
+
+                <!-- Path A: Growth -->
+                <path d="M 42 94 C 82 89, 118 68, 162 55 C 218 39, 272 26, 314 19" fill="none" stroke="#1D56A5" stroke-width="3.2" stroke-linecap="round" />
+                <circle cx="78" cy="86" r="3.8" fill="#1D56A5" />
+                <circle cx="162" cy="55" r="4" fill="#0F766E" />
+                <circle cx="314" cy="19" r="4.8" fill="#0B1F3A" />
+
+                <!-- Path B: Reset -->
+                <path d="M 42 94 C 84 102, 122 118, 162 120 C 218 122, 272 118, 314 112" fill="none" stroke="#94A3B8" stroke-width="2.4" stroke-dasharray="5 4" stroke-linecap="round" />
+                <circle cx="162" cy="120" r="3.5" fill="#94A3B8" />
+                <circle cx="314" cy="112" r="4" fill="#BE123C" />
+
+                <!-- Clean Separated Callout Labels -->
+                <rect x="172" y="57" width="146" height="21" rx="5" fill="#0B1F3A" />
+                <text x="245" y="71" text-anchor="middle" font-size="9.2" font-weight="700" fill="#FFFFFF">Woody T.와 함께 → 복리 성장</text>
+
+                <rect x="172" y="85" width="146" height="21" rx="5" fill="#FFF1F2" stroke="#FECDD3" />
+                <text x="245" y="99" text-anchor="middle" font-size="9.2" font-weight="700" fill="#BE123C">중단·이탈 → 개학 시 리셋</text>
+
+                <!-- X Axis -->
+                <text x="48" y="148" text-anchor="middle" font-size="9" font-weight="700" fill="#475569">기말 종료</text>
+                <text x="120" y="148" text-anchor="middle" font-size="9" font-weight="800" fill="#1D56A5">1:1 클리닉</text>
+                <text x="220" y="148" text-anchor="middle" font-size="9" font-weight="700" fill="#475569">겨울 특강</text>
+                <text x="306" y="148" text-anchor="middle" font-size="9" font-weight="800" fill="#0B1F3A">고2 첫 내신</text>
+              </svg>
+            </div>
+
+            <div class="grid-2">
+              <div class="card card-soft-rose">
+                <div class="card-title">중단·리셋의 함정</div>
+                <p class="card-text">시험 후 2~3주만 손을 놓아도 1년 감각의 절반이 빠져나가 고2 개학 때 처음부터 다시 시작합니다.</p>
+              </div>
+              <div class="card card-soft-blue">
+                <div class="card-title">누적 복리 성장</div>
+                <p class="card-text">기억이 생생할 때 오답을 청산하고 겨울 특강으로 이어가면 고2 첫 시험에서 순위가 뒤집힙니다.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="swipe-cue">
+          <span>1-1 · 시험 직후 4주 골든타임</span>
+          <span class="swipe-arrow">다음 ↓</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 04: PART 01 > 1-2 ==================== -->
+      <section class="slide" data-idx="3" data-label="1-2 고1→고2 전환">
+        <div class="slide-content">
+          <div class="slide-inner">
+            <h2 class="slide-h2">고1 '탐색전'에서 고2 '실전'으로</h2>
+            <p class="slide-lead">Woody T.가 짚어주는 예비 고2 전환기 3대 팩트</p>
+
+            <div class="card">
+              <span class="minor-tag">1. 난이도 격변</span>
+              <div class="card-title">고2부터 지문·서술형·교과 깊이가 달라진다</div>
+              <p class="card-text">고1 때 통하던 암기식 내신은 고2 변형 지문과 고난도 서술형 앞에서 무너집니다. 방학 중 <strong>근본 체력</strong>을 올려야 합니다.</p>
+            </div>
+
+            <div class="card card-soft-blue">
+              <span class="minor-tag">2. 성적의 재해석</span>
+              <div class="card-title">점수가 올랐다면 '관성', 떨어졌다면 '재료'</div>
+              <p class="card-text">성적이 올랐다면 <strong>상위권 습관을 굳힐 타이밍</strong>이고, 아쉬웠다면 <strong>무엇을 고칠지 정확히 찾은 상태</strong>입니다.</p>
+            </div>
+
+            <div class="card card-soft-teal">
+              <span class="minor-tag teal">3. 지금 필요한 3가지</span>
+              <div class="card-title">수능 Highlight 전략 + 덕정고2 특화 내신</div>
+              <p class="card-text">수능은 전략입니다! <strong>Woody T.만의 Highlight 전략 풀이법</strong>으로 전략을 세우고, 겨울방학 <strong>덕정고2 특화 내신 대비</strong>로 내신 1등급을 앞당깁니다.</p>
+            </div>
+          </div>
+        </div>
+        <div class="swipe-cue">
+          <span>1-2 · 고2 전환기 핵심 팩트</span>
+          <span class="swipe-arrow">PART 02로 ↓</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 05: PART 02 중간 표지 ==================== -->
+      <section class="slide slide-divider div-p2" data-idx="4" data-label="PART 02 표지">
+        <div class="slide-content">
+          <div class="slide-inner">
+            <div class="divider-big-num">02</div>
+            <h2 class="divider-title">수능·대입, 그리고<br />그 외 진로 빅픽처</h2>
+            <p class="divider-quote">
+              수시든, 정시든, 대학 밖의 길이든.<br />
+              지금의 국·영·수 공부가 내 미래의 선택지를 넓힌다.
+            </p>
+            <div class="divider-sublist">
+              <div class="divider-sublist-head">이 파트에서 확인하는 중분류</div>
+              <div class="divider-subitem"><span>2-1</span> 나에게 열려 있는 3-Track 진로 비전</div>
+              <div class="divider-subitem"><span>2-2</span> 평생 남는 국·영·수 무기와 영어 절대평가 전략</div>
+            </div>
+          </div>
+        </div>
+        <div class="swipe-cue">
+          <span>PART 02 · 빅픽처 비전</span>
+          <span class="swipe-arrow">다음 장 ↓</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 06: PART 02 > 2-1 ==================== -->
+      <section class="slide" data-idx="5" data-label="2-1 3-Track 비전">
+        <div class="slide-content">
+          <div class="slide-inner">
+            <h2 class="slide-h2">나에게 열려 있는 3-Track 미래 비전</h2>
+            <p class="slide-lead">어느 트랙을 골라도 지금 쌓는 실력이 판을 바꿉니다.</p>
+
+            <div class="card" style="border-left: 4px solid var(--blue);">
+              <span class="minor-tag">1. TRACK 01 수시 / 내신</span>
+              <div class="card-title">고2 '우상향 곡선' + '수능 최저'가 합격을 가른다</div>
+              <p class="card-text">고1 성적으로 끝이 아닙니다. <strong>덕정고2 특화 내신 대비</strong>로 첫 시험 등급을 끌어올리고, <strong>수능 최저</strong>까지 함께 확보합니다.</p>
+            </div>
+
+            <div class="card" style="border-left: 4px solid var(--teal);">
+              <span class="minor-tag teal">2. TRACK 02 정시 / 수능</span>
+              <div class="card-title">내신 변수를 돌파하는 가장 확실한 반전 카드</div>
+              <p class="card-text">겨울방학 <strong>수능 Highlight 전략 풀이법</strong>으로 세운 '독해·Highlight짚기·요지파악' 의 전략적 풀이법은 수능 성적향상을 꾀할뿐 아니라 고2 내신 킬러 문제까지 뚫어냅니다.</p>
+            </div>
+
+            <div class="card" style="border-left: 4px solid var(--amber);">
+              <span class="minor-tag amber">3. TRACK 03 대학 외 진로</span>
+              <div class="card-title">취업·자격증·예체능·창업, 학력은 '선택지의 크기'</div>
+              <p class="card-text">대학 외 길도 당당합니다. 단, 현장에선 <strong>문해력·영어·수리 논리</strong>와 끝까지 해내는 실행 루틴이 연봉과 기회 상한선을 결정합니다.</p>
+            </div>
+          </div>
+        </div>
+        <div class="swipe-cue">
+          <span>2-1 · 수시·정시·비대입 3-Track</span>
+          <span class="swipe-arrow">다음 ↓</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 07: PART 02 > 2-2 ==================== -->
+      <section class="slide" data-idx="6" data-label="2-2 국영수 & 영어전략">
+        <div class="slide-content">
+          <div class="slide-inner">
+            <h2 class="slide-h2">졸업 후까지 남는 국·영·수 생존 무기</h2>
+            <p class="slide-lead">시험 점수 너머, 평생 써먹는 핵심 역량과 영어 레버리지</p>
+
+            <div class="subj-row">
+              <div class="subj-pill">
+                <div class="subj-pill-name">국어</div>
+                <span class="subj-pill-key">문해력</span>
+                <div class="subj-pill-desc">기획서·면접·계약서 핵심을 꿰뚫는 설득력</div>
+              </div>
+              <div class="subj-pill">
+                <div class="subj-pill-name">영어</div>
+                <span class="subj-pill-key" style="background:var(--teal-bg); color:var(--teal);">확장력</span>
+                <div class="subj-pill-desc">글로벌 정보·AI·자격증·절대평가 1등급</div>
+              </div>
+              <div class="subj-pill">
+                <div class="subj-pill-name">수학</div>
+                <span class="subj-pill-key" style="background:var(--amber-bg); color:var(--amber);">논리력</span>
+                <div class="subj-pill-desc">복잡한 조건을 분해하는 문제·데이터 해결</div>
+              </div>
+            </div>
+
+            <!-- English Expert Leverage Highlight -->
+            <div class="card card-soft-amber">
+              <span class="minor-tag amber">영어 전문가 Woody T. 핵심 통찰</span>
+              <div class="card-title">왜 '영어'를 이번 겨울에 끝까지 잡아야 하는가?</div>
+              <p class="card-text" style="margin-bottom: 6px;">
+                <strong>영어</strong>는 수능 주요 영역(국/영/수) 중, 유일의 <strong>절대평가</strong>입니다. 이번 겨울방학에 Woody T.와 함께 <strong>수능 Highlight 전략 풀이법</strong>으로 수능 해법의 디딤돌을 세웁니다.
+              </p>
+              <svg viewBox="0 0 320 56" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="영어 절대평가 레버리지 효과">
+                <rect x="0" y="4" width="146" height="48" rx="8" fill="#FFFFFF" stroke="#F59E0B" />
+                <text x="73" y="24" text-anchor="middle" font-size="10.5" font-weight="800" fill="#B45309">수시 최저 + 내신 방어</text>
+                <text x="73" y="40" text-anchor="middle" font-size="9.5" font-weight="600" fill="#475569">안정적 1~2등급 · 변형 대응</text>
+
+                <text x="160" y="33" text-anchor="middle" font-size="14" font-weight="900" fill="#B45309">+</text>
+
+                <rect x="174" y="4" width="146" height="48" rx="8" fill="#FFFFFF" stroke="#0F766E" />
+                <text x="247" y="24" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0F766E">국·수 시간 + 평생 자산</text>
+                <text x="247" y="40" text-anchor="middle" font-size="9.5" font-weight="600" fill="#475569">토익·오픽·AI 실무까지 직결</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="swipe-cue">
+          <span>2-2 · 국·영·수 생존 무기 &amp; 영어 전략</span>
+          <span class="swipe-arrow">PART 03으로 ↓</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 08: PART 03 중간 표지 ==================== -->
+      <section class="slide slide-divider div-p3" data-idx="7" data-label="PART 03 표지">
+        <div class="slide-content">
+          <div class="slide-inner">
+            <div class="divider-big-num">03</div>
+            <h2 class="divider-title">왜 '혼자'도 '이동'도 아닌<br />Woody T.인가?</h2>
+            <p class="divider-quote">
+              고2에 성적이 오르는 학생들의 유일한 공통점은<br />
+              '오답 누적 데이터를 통한 수정 및 보완인 것'이다.
+            </p>
+            <div class="divider-sublist">
+              <div class="divider-sublist-head">이 파트에서 확인하는 중분류</div>
+              <div class="divider-subitem"><span>3-1</span> 시험 직후 3가지 선택지, 냉정한 손익 비교</div>
+              <div class="divider-subitem"><span>3-2</span> Woody T.수업 후 얻는 4대 핵심 자산</div>
+            </div>
+          </div>
+        </div>
+        <div class="swipe-cue">
+          <span>PART 03 · 왜 UPi인가</span>
+          <span class="swipe-arrow">다음 장 ↓</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 09: PART 03 > 3-1 ==================== -->
+      <section class="slide" data-idx="8" data-label="3-1 3가지 선택지 비교">
+        <div class="slide-content">
+          <div class="slide-inner">
+            <h2 class="slide-h2">시험 직후 3가지 선택지, 냉정한 손익 비교</h2>
+            <p class="slide-lead">감정이 아니라 시간과 결과의 효율로 따져보세요.</p>
+
+            <div class="comp-stack">
+              <div class="comp-card">
+                <div class="comp-head">
+                  <span class="minor-tag rose" style="margin:0;">1. 휴식 / 독학</span>
+                  <span class="comp-badge cb-warn">감각 증발 위험</span>
+                </div>
+                <p class="card-text">시험지를 덮는 순간 오답 원인이 휘발되고, 방학 해방감에 루틴이 무너져 3월 개학 직전 불안감만 커집니다.</p>
+              </div>
+
+              <div class="comp-card">
+                <div class="comp-head">
+                  <span class="minor-tag" style="margin:0; color:var(--slate-500);">2. 타 학원 이동</span>
+                  <span class="comp-badge cb-mid">데이터 리셋 손실</span>
+                </div>
+                <p class="card-text">그동안 쌓인 취약점 데이터가 초기화됩니다. 새 환경 적응과 수준 파악만으로 겨울방학 핵심 1~2개월이 소모됩니다.</p>
+              </div>
+
+              <div class="comp-card best">
+                <div class="comp-head">
+                  <span class="minor-tag" style="margin:0; color:#7DD3FC;">3. Woody T.와 함께</span>
+                  <span class="comp-badge cb-best">BEST · 누적 도약</span>
+                </div>
+                <div class="card-title">오답 누적 데이터 청산 + Two트랙 완성</div>
+                <p class="card-text">오답 누적 데이터를 <strong>개인별 맞춤 리포트/클리닉</strong>으로 즉시 해부해 <strong>겨울방학 수능 기초·예비 고2 내신 대비</strong>에 바로 연결합니다. 손실 시간 0.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="swipe-cue">
+          <span>3-1 · 선택지별 냉정한 손익 비교</span>
+          <span class="swipe-arrow">다음 ↓</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 10: PART 03 > 3-2 ==================== -->
+      <section class="slide" data-idx="9" data-label="3-2 Woody T.수업 후 얻는 4대 핵심 자산">
+        <div class="slide-content">
+          <div class="slide-inner">
+            <h2 class="slide-h2">Woody T.수업 후 얻는 4대 핵심 자산</h2>
+            <p class="slide-lead">나를 가장 잘 아는 강사와 빈틈없이 설계하는 내신/수능</p>
+
+            <div class="grid-2">
+              <div class="card" style="border-top: 3px solid var(--navy);">             
+                <div class="card-title">① 1:1 정밀 오답 클리닉</div>
+                <p class="card-text">정답 풀이를 넘어, 왜 그 선지를 골랐는지 사고 과정을 1:1로 추적·교정합니다.</p>
+              </div>
+
+              <div class="card" style="border-top: 3px solid var(--blue);">
+                <div class="card-title">② 수능 Highlight 전략 풀이법 특강</div>
+                <p class="card-text">낯선 지문과 신유형을 스스로 뚫는 문해·구문·개념 본질 체력을 압축 완성합니다.</p>
+              </div>
+
+              <div class="card" style="border-top: 3px solid var(--teal);">
+                <div class="card-title">③ 덕정고2 내신 특화 대비</div>
+                <p class="card-text">난이도가 급상승하는 고2 핵심 단원·서술형을 방학에 선점해 첫 시험 주도권을 잡습니다.</p>
+              </div>
+
+              <div class="card" style="border-top: 3px solid var(--amber);">
+                <div class="card-title">④ 성적 너머 진로 동행</div>
+                <p class="card-text">수시·정시·대학 외 진로까지 각자의 방향을 존중하며 멘탈과 루틴을 끝까지 지킵니다.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="swipe-cue">
+          <span>3-2 · Woody T.수업 후 얻는 4대 핵심 자산</span>
+          <span class="swipe-arrow">PART 04로 ↓</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 11: PART 04 중간 표지 ==================== -->
+      <section class="slide slide-divider div-p4" data-idx="10" data-label="PART 04 표지">
+        <div class="slide-content">
+          <div class="slide-inner">
+            <div class="divider-big-num">04</div>
+            <h2 class="divider-title">내신/수능 3단 점프<br />실행 로드맵 &amp; 다짐</h2>
+            <p class="divider-quote">
+              비전은 막연한 목표가 아니라,<br />
+              구체적인 성취의 숫자가 붙을 때 그 의미가 있다.
+            </p>
+            <div class="divider-sublist">
+              <div class="divider-sublist-head">이 파트에서 확인하는 중분류</div>
+              <div class="divider-subitem"><span>4-1</span> 12월~고2 3월, 흔들리지 않는 4단계 로드맵</div>
+              <div class="divider-subitem"><span>4-2</span> 30초 긍정 확언 &amp; 출발 선언</div>
+            </div>
+          </div>
+        </div>
+        <div class="swipe-cue">
+          <span>PART 04 · 실행 로드맵</span>
+          <span class="swipe-arrow">다음 장 ↓</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 12: PART 04 > 4-1 ==================== -->
+      <section class="slide" data-idx="11" data-label="4-1 4단계 로드맵">
+        <div class="slide-content">
+          <div class="slide-inner">
+            <h2 class="slide-h2">내신/수능 Upgrade, 4단계 로드맵</h2>
+
+            <div class="timeline">
+              <div class="tl-item t1">
+                <div class="tl-head">
+                  <span class="tl-term">12월 말</span>
+                </div>
+                <div class="card-title">1:1 오답 클리닉 &amp; 약점 처방</div>
+                <p class="card-text">기말 시험지 지참 필수 · 개념/독해/실수 원인 진단 후 <strong>개인별 취약 패턴 완전 청산.</strong></p>
+              </div>
+
+              <div class="tl-item t2">
+                <div class="tl-head">
+                  <span class="tl-term">1월 집중</span>
+                </div>
+                <div class="card-title">수능 Hightlight 전략 풀이법</div>
+                <p class="card-text">수능 영어 유형의 뿌리인 '글의 요지 파악'을 <strong>필자의 Highlight(강조점)</strong>를 명확히 짚는 훈련으로 수능형 사고력 안착.</p>
+              </div>
+
+              <div class="tl-item t3">
+                <div class="tl-head">
+                  <span class="tl-term">2월 집중</span>
+                </div>
+                <div class="card-title">예비 고2 내신 선제 특강</div>
+                <p class="card-text">덕정고2 출제 기조 완벽 반영, 고2 1학기 <strong>핵심 단원·서술형 선행으로 1등급 격차 확보.</strong></p>
+              </div>
+
+              <div class="tl-item t4">
+                <div class="tl-head">
+                  <span class="tl-term">고2 3월~</span>
+                </div>
+                <div class="card-title">첫 내신 등급 반전 &amp; 진로 확장</div>
+                <p class="card-text">누적된 실력으로 <strong>고2 첫 시험 도약</strong>, 대입과 그 외 진로에 당당해지는 실력 완성.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="swipe-cue">
+          <span>4-1 · 예비 고2 4단계 실행 일정</span>
+          <span class="swipe-arrow">마지막 장 ↓</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 13: PART 04 > 4-2 ==================== -->
+      <section class="slide" data-idx="12" data-label="4-2 비전 체크 & 클로징">
+        <div class="slide-content">
+          <div class="slide-inner">
+            <h2 class="slide-h2">30초 긍정 확언 (직접 터치!)</h2>
+
+            <div class="check-group" id="checkGroup">
+              <button class="check-btn" type="button" onclick="toggleCheck(this)">
+                <span class="check-box">✓</span>
+                <span>기말 시험지를 가져와 <strong>1:1 오답 클리닉</strong>을 완료했다.</span>
+              </button>
+              <button class="check-btn" type="button" onclick="toggleCheck(this)">
+                <span class="check-box">✓</span>
+                <span><strong>수능 Highlight 전략 풀이법 특강</strong>으로 수능 본질 체력을 세웠다.</span>
+              </button>
+              <button class="check-btn" type="button" onclick="toggleCheck(this)">
+                <span class="check-box">✓</span>
+                <span><strong>덕정고2 특화 내신 대비</strong>로 첫 시험 등급 반전을 만들었다.</span>
+              </button>
+              <button class="check-btn" type="button" onclick="toggleCheck(this)">
+                <span class="check-box">✓</span>
+                <span>내 진로 선택지를 넓히는 주간 공부 루틴을 세워 지켰다.</span>
+              </button>
+            </div>
+
+            <div class="check-status" id="checkStatus">체크 현황 : 0 / 4 · 항목을 눌러 다짐을 완료하세요</div>
+
+            <div class="closing-banner">
+              <p>
+                고1 마지막 시험을 치르느라 정말 고생 많았습니다. 중요한 건 <strong>'오늘 이후 여러분의 선택'</strong>입니다.
+                수많은 선배들과의 시행착오를 통해 여러분에게 가장 알맞은 반전의 첫 단추를 모두 알려드릴테니 함께 끼워봅시다.
+              </p>
+              <div class="closing-foot">
+                <span>UPi 학원 ㅣ 031.859.0509 ㅣ Woody T.</span>
+                <button class="btn-top" type="button" onclick="goToSlide(0)">처음으로 ↑</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="swipe-cue">
+          <span>4-2 · 30초 긍정 확언 &amp; 출발 선언</span>
+          <span>END · 13 / 13</span>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Slide TOC Bottom Sheet -->
+    <div class="toc-overlay" id="tocOverlay" onclick="closeTocOutside(event)">
+      <div class="toc-sheet">
+        <div class="toc-header">
+          <div class="toc-title">대·중·소분류 전체 목차</div>
+          <button class="toc-close" type="button" onclick="closeToc()">✕</button>
+        </div>
+        <div class="toc-list" id="tocList">
+          <button class="toc-item is-part" onclick="jumpFromToc(0)"><span>전체 표지 · 시험은 끝났다, 반전은 지금부터</span><span class="toc-page">01</span></button>
+          <button class="toc-item is-part" onclick="jumpFromToc(1)"><span>PART 01 · 현실 진단과 골든타임</span><span class="toc-page">02</span></button>
+          <button class="toc-item" onclick="jumpFromToc(2)"><span>└ 1-1. 시험 직후 4주 성장 곡선</span><span class="toc-page">03</span></button>
+          <button class="toc-item" onclick="jumpFromToc(3)"><span>└ 1-2. 고1 '탐색전'에서 고2 '실전'으로</span><span class="toc-page">04</span></button>
+          <button class="toc-item is-part" onclick="jumpFromToc(4)"><span>PART 02 · 수능·대입·진로 빅픽처</span><span class="toc-page">05</span></button>
+          <button class="toc-item" onclick="jumpFromToc(5)"><span>└ 2-1. 나에게 열린 3-Track 진로 비전</span><span class="toc-page">06</span></button>
+          <button class="toc-item" onclick="jumpFromToc(6)"><span>└ 2-2. 국·영·수 생존 무기 &amp; 영어 전략</span><span class="toc-page">07</span></button>
+          <button class="toc-item is-part" onclick="jumpFromToc(7)"><span>PART 03 · 왜 지금 UPi 학원인가</span><span class="toc-page">08</span></button>
+          <button class="toc-item" onclick="jumpFromToc(8)"><span>└ 3-1. 시험 직후 3가지 선택지 손익 비교</span><span class="toc-page">09</span></button>
+          <button class="toc-item" onclick="jumpFromToc(9)"><span>└ 3-2. UPi 4대 대체 불가 자산</span><span class="toc-page">10</span></button>
+          <button class="toc-item is-part" onclick="jumpFromToc(10)"><span>PART 04 · 고2 도약 실행 로드맵</span><span class="toc-page">11</span></button>
+          <button class="toc-item" onclick="jumpFromToc(11)"><span>└ 4-1. 12월~고2 3월 4단계 실행 일정</span><span class="toc-page">12</span></button>
+          <button class="toc-item" onclick="jumpFromToc(12)"><span>└ 4-2. 30초 나의 비전 체크 &amp; 출발 다짐</span><span class="toc-page">13</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const container = document.getElementById('snapContainer');
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const progressFill = document.getElementById('progressFill');
+    const slideCounter = document.getElementById('slideCounter');
+    const tocOverlay = document.getElementById('tocOverlay');
+    const tocItems = Array.from(document.querySelectorAll('.toc-item'));
+    const openTocBtn = document.getElementById('openTocBtn');
+
+    // Navigate to slide
+    function goToSlide(index) {
+      if (slides[index]) {
+        slides[index].scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    // TOC Controls
+    openTocBtn.addEventListener('click', () => tocOverlay.classList.add('open'));
+    function closeToc() { tocOverlay.classList.remove('open'); }
+    function closeTocOutside(e) { if (e.target === tocOverlay) closeToc(); }
+    function jumpFromToc(index) {
+      closeToc();
+      goToSlide(index);
+    }
+
+    // Active Slide Observer
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting && entry.intersectionRatio >= 0.55) {
+          const idx = Number(entry.target.dataset.idx);
+          const label = entry.target.dataset.label || '';
+          const total = slides.length;
+          const numStr = String(idx + 1).padStart(2, '0');
+          slideCounter.textContent = `${numStr} / ${total} · ${label}`;
+          progressFill.style.width = `${((idx + 1) / total) * 100}%`;
+          tocItems.forEach((btn, i) => btn.classList.toggle('active', i === idx));
+        }
+      });
+    }, { root: container, threshold: 0.55 });
+
+    slides.forEach((s) => observer.observe(s));
+
+    // Interactive Vision Checklist
+    function toggleCheck(btn) {
+      btn.classList.toggle('checked');
+      const checkedCount = document.querySelectorAll('.check-btn.checked').length;
+      const status = document.getElementById('checkStatus');
+      if (checkedCount === 4) {
+        status.textContent = '4 / 4 완료! 예비 고2 도약 준비가 끝났습니다.';
+      } else {
+        status.textContent = `체크 현황 : ${checkedCount} / 4 · 항목을 눌러 다짐을 완료하세요`;
+      }
+    }
+
+    // Zero-Overflow Mobile Auto-Fit Guard (for compact viewports like iPhone SE)
+    function fitSlides() {
+      slides.forEach((slide) => {
+        const box = slide.querySelector('.slide-content');
+        const inner = slide.querySelector('.slide-inner');
+        if (!box || !inner) return;
+
+        inner.style.transform = 'none';
+        inner.style.width = '100%';
+
+        const availH = box.clientHeight;
+        const contentH = inner.scrollHeight;
+
+        if (contentH > availH && availH > 0) {
+          const ratio = Math.max(0.78, (availH - 4) / contentH);
+          inner.style.transform = `scale(${ratio.toFixed(4)})`;
+          inner.style.width = `${(100 / ratio).toFixed(2)}%`;
+          box.style.justifyContent = 'flex-start';
+        } else {
+          box.style.justifyContent = 'center';
+        }
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      fitSlides();
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(fitSlides);
+      }
+    });
+    window.addEventListener('resize', fitSlides);
+  </script>
+</body>
+</html>
