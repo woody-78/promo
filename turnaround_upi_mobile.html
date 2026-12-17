@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0B1F3A">
+<title>TURNAROUND · 어휘·독해 역전 프로젝트 | UPi학원 겨울 6주 플랜</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root {
+    --navy-950: #061326;
+    --navy-900: #0B1F3A;
+    --navy-800: #122E56;
+    --navy-700: #1D437A;
+    --blue-600: #1D4ED8;
+    --blue-500: #2563EB;
+    --blue-50:  #EFF6FF;
+    --gold-600: #B45309;
+    --gold-500: #D97706;
+    --gold-400: #F59E0B;
+    --gold-300: #FCD34D;
+    --gold-100: #FEF3C7;
+    --gold-50:  #FFFBEB;
+    --emerald-700: #047857;
+    --emerald-50:  #ECFDF5;
+    --rose-700: #BE123C;
+    --rose-50:  #FFF1F2;
+    --slate-900: #0F172A;
+    --slate-700: #334155;
+    --slate-600: #475569;
+    --slate-500: #64748B;
+    --slate-200: #E2E8F0;
+    --slate-100: #F1F5F9;
+    --slate-50:  #F8FAFC;
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #060D1A;
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+    color: var(--slate-900);
+    line-height: 1.52;
+    letter-spacing: -0.022em;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .mobile-shell {
+    position: relative;
+    width: 100%;
+    max-width: 430px;
+    height: 100vh;
+    height: 100dvh;
+    margin: 0 auto;
+    background: var(--navy-900);
+    overflow: hidden;
+    box-shadow: 0 0 48px rgba(0, 0, 0, 0.65);
+  }
+
+  /* Floating Top HUD */
+  .top-hud {
+    position: fixed;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 430px;
+    z-index: 50;
+    padding: calc(var(--safe-top) + 10px) 16px 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    pointer-events: none;
+  }
+  .progress-track { position: absolute; top: 0; left: 0; width: 100%; height: 3.5px; background: rgba(148, 163, 184, 0.22); }
+  .progress-fill { height: 100%; width: 14%; background: linear-gradient(90deg, var(--gold-400), #FDE68A); transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+  .hud-pill {
+    pointer-events: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: rgba(11, 31, 58, 0.86);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(245, 158, 11, 0.4);
+    color: #FFFFFF;
+    font-size: 11px;
+    font-weight: 800;
+  }
+  .hud-pill .brand-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold-400); }
+  .hud-actions { pointer-events: auto; display: flex; align-items: center; gap: 6px; }
+  .hud-counter {
+    padding: 5px 9px;
+    border-radius: 999px;
+    background: rgba(11, 31, 58, 0.86);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: #FDE68A;
+    font-size: 11px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .toc-btn {
+    width: 30px; height: 30px; border-radius: 50%;
+    border: 1px solid rgba(245, 158, 11, 0.45);
+    background: rgba(11, 31, 58, 0.88);
+    color: var(--gold-400);
+    display: flex; align-items: center; justify-content: center; cursor: pointer;
+  }
+
+  /* Snap Deck */
+  .snap-deck {
+    width: 100%;
+    height: 100%;
+    overflow-y: scroll;
+    overflow-x: hidden;
+    scroll-snap-type: y mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .snap-deck::-webkit-scrollbar { display: none; }
+
+  .slide {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    padding: calc(var(--safe-top) + 46px) 16px calc(var(--safe-bottom) + 16px);
+  }
+  .slide-dark { background: radial-gradient(circle at 88% 12%, #1C457D 0%, var(--navy-900) 48%, var(--navy-950) 100%); color: #FFFFFF; }
+  .slide-light { background: linear-gradient(180deg, #F8FAFC 0%, #EEF2F7 100%); color: var(--slate-900); }
+  .slide-warm { background: linear-gradient(180deg, #FFFDF7 0%, #F8FAFC 100%); color: var(--slate-900); }
+
+  .slide-stage { flex: 1; width: 100%; min-height: 0; display: flex; flex-direction: column; justify-content: center; overflow: hidden; }
+  .slide-content { width: 100%; display: flex; flex-direction: column; gap: 12px; transform-origin: top center; }
+
+  .slide-foot {
+    flex-shrink: 0;
+    padding-top: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 10.5px;
+    font-weight: 700;
+    opacity: 0.78;
+  }
+  .slide-dark .slide-foot { color: #CBD5E1; }
+  .slide-light .slide-foot, .slide-warm .slide-foot { color: var(--slate-500); }
+  .swipe-hint { color: var(--gold-500); font-weight: 800; animation: nudgeY 1.8s ease-in-out infinite; }
+  .slide-dark .swipe-hint { color: var(--gold-400); }
+  @keyframes nudgeY { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(3px); } }
+
+  /* Typography */
+  .sec-kicker {
+    display: inline-flex; width: fit-content; font-size: 10.5px; font-weight: 800;
+    padding: 3px 9px; border-radius: 999px; background: var(--navy-900); color: var(--gold-400);
+  }
+  .slide-dark .sec-kicker { background: rgba(245,158,11,0.16); border: 1px solid rgba(245,158,11,0.45); color: var(--gold-300); }
+  .sec-h { font-size: clamp(19px, 5.2vw, 22px); font-weight: 900; line-height: 1.24; color: var(--navy-900); margin-top: 3px; }
+  .slide-dark .sec-h { color: #FFFFFF; }
+  .sec-h .hl { color: var(--gold-500); }
+  .slide-dark .sec-h .hl { color: var(--gold-400); }
+  .sec-desc { font-size: 12.6px; font-weight: 600; color: var(--slate-600); margin-top: 3px; line-height: 1.48; }
+  .slide-dark .sec-desc { color: #CBD5E1; }
+
+  .card { background: #FFFFFF; border: 1px solid var(--slate-200); border-radius: 14px; padding: 13.5px 14.5px; box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05); }
+
+  /* Slide 1 Hero */
+  .hero-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pill-gold { background: var(--gold-400); color: var(--navy-900); font-size: 11px; font-weight: 900; padding: 4px 10px; border-radius: 6px; }
+  .pill-glass { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.25); color: #E2E8F0; font-size: 10.5px; font-weight: 700; padding: 4px 9px; border-radius: 6px; }
+  .hero-main-title { font-size: clamp(38px, 10.8vw, 48px); font-weight: 900; line-height: 0.96; letter-spacing: -0.04em; color: #FFFFFF; }
+  .hero-main-title .hl { color: var(--gold-400); }
+  .hero-sub { font-size: 18px; font-weight: 900; color: #FFFFFF; padding-left: 9px; border-left: 3.5px solid var(--gold-400); }
+  .hero-quote { background: rgba(245, 158, 11, 0.14); border-left: 3px solid var(--gold-400); padding: 7px 11px; border-radius: 0 10px 10px 0; font-size: 12.5px; font-weight: 800; color: #FEF3C7; }
+  .honor-pill { background: rgba(255,255,255,0.08); border: 1px solid rgba(245,158,11,0.55); border-radius: 11px; padding: 9px 11px; font-size: 11.8px; font-weight: 800; color: #FDE68A; line-height: 1.44; }
+  .meta-chips { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+  .meta-chip { background: rgba(15, 23, 42, 0.55); border: 1px solid rgba(255,255,255,0.14); border-radius: 10px; padding: 7px 10px; }
+  .meta-chip .ml { display: block; font-size: 10px; font-weight: 800; color: var(--gold-400); }
+  .meta-chip .mv { font-size: 11.6px; font-weight: 700; color: #FFFFFF; }
+
+  .inst-card {
+    background: #FFFFFF; color: var(--slate-900); border-radius: 14px; padding: 11px 12px;
+    border: 2px solid var(--gold-400); display: grid; grid-template-columns: 60px 1fr; gap: 11px; align-items: center;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.35);
+  }
+  .inst-photo { width: 60px; height: 60px; border-radius: 50%; object-fit: cover; border: 2.5px solid var(--navy-800); }
+  .inst-name { font-size: 14.5px; font-weight: 900; color: var(--navy-900); display: flex; align-items: baseline; gap: 6px; margin-bottom: 3px; }
+  .inst-name span { font-size: 10.5px; font-weight: 800; color: var(--gold-600); background: var(--gold-50); padding: 1px 6px; border-radius: 4px; }
+  .inst-list { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 2px 6px; font-size: 10.5px; font-weight: 600; color: var(--slate-700); }
+  .inst-list li { position: relative; padding-left: 8px; white-space: nowrap; }
+  .inst-list li::before { content: "▪"; position: absolute; left: 0; color: var(--gold-500); font-size: 9px; }
+
+  /* KPI & Compare */
+  .kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+  .kpi-tile { border-radius: 12px; padding: 10px 7px; text-align: center; border: 1px solid var(--slate-200); }
+  .kpi-tile.k1 { background: var(--blue-50); border-color: #93C5FD; }
+  .kpi-tile.k2 { background: var(--gold-50); border-color: #FCD34D; }
+  .kpi-tile.k3 { background: var(--emerald-50); border-color: #6EE7B7; }
+  .kpi-lbl { font-size: 10px; font-weight: 800; color: var(--slate-700); margin-bottom: 3px; }
+  .kpi-val { font-size: 16px; font-weight: 900; line-height: 1.15; }
+  .kpi-tile.k1 .kpi-val { color: var(--blue-600); }
+  .kpi-tile.k2 .kpi-val { color: var(--gold-600); }
+  .kpi-tile.k3 .kpi-val { color: var(--emerald-700); }
+  .kpi-sub { font-size: 9.6px; font-weight: 700; color: var(--slate-600); margin-top: 3px; }
+
+  .chk-list { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 12.2px; color: var(--slate-900); }
+  .chk-list li { display: flex; gap: 8px; align-items: flex-start; }
+  .chk-b { background: var(--navy-900); color: var(--gold-400); width: 18px; height: 18px; border-radius: 5px; display: inline-flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 900; flex-shrink: 0; margin-top: 2px; }
+
+  .vs-bad { background: var(--rose-50); border: 1px solid #FECDD3; border-radius: 12px; padding: 10px 12px; font-size: 11.6px; color: var(--slate-700); }
+  .vs-bad strong { color: var(--rose-700); display: block; margin-bottom: 3px; font-size: 12.2px; }
+  .vs-good { background: #FFFFFF; border: 2px solid var(--navy-800); border-radius: 12px; padding: 10px 12px; font-size: 11.6px; color: var(--slate-700); }
+  .vs-good strong { color: var(--navy-900); display: block; margin-bottom: 3px; font-size: 12.2px; }
+
+  /* Curriculum Week Cards (Exact CSAT Highlight Mobile Style) */
+  .curr-stack { display: flex; flex-direction: column; gap: 8px; }
+  .week-group { background: #FFFFFF; border: 1px solid var(--slate-200); border-radius: 13px; overflow: hidden; box-shadow: 0 5px 14px rgba(15, 23, 42, 0.05); }
+  .week-group.gold-hd { border-color: #FCD34D; }
+  .wg-head { background: var(--navy-900); color: #FFFFFF; padding: 7px 11px; display: flex; justify-content: space-between; align-items: center; }
+  .week-group.gold-hd .wg-head { border-bottom: 2px solid var(--gold-400); }
+  .wg-title { font-size: 12px; font-weight: 900; }
+  .wg-title span { color: var(--gold-400); margin-right: 5px; }
+  .wg-sub { font-size: 10px; font-weight: 900; color: var(--navy-900); background: var(--gold-400); padding: 1.5px 7px; border-radius: 99px; }
+  .ses-row { padding: 8px 11px; border-bottom: 1px solid var(--slate-200); }
+  .ses-row:last-child { border-bottom: none; }
+  .ses-top { display: flex; align-items: center; gap: 6px; margin-bottom: 3px; }
+  .ses-num { font-size: 10.2px; font-weight: 900; color: #FFFFFF; background: var(--blue-600); padding: 1.5px 7px; border-radius: 5px; }
+  .ses-topic { font-size: 11.6px; color: var(--slate-900); line-height: 1.42; margin-bottom: 4px; }
+  .ses-goal { font-size: 10.8px; font-weight: 700; color: var(--emerald-700); background: var(--emerald-50); padding: 4px 8px; border-radius: 7px; }
+
+  /* CTA Slide */
+  .cta-info-list { display: flex; flex-direction: column; gap: 6px; }
+  .cta-info-item { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14); border-radius: 10px; padding: 8px 11px; display: grid; grid-template-columns: 64px 1fr; gap: 8px; align-items: center; }
+  .cta-k { font-size: 11px; font-weight: 800; color: var(--gold-400); }
+  .cta-v { font-size: 11.8px; font-weight: 700; color: #FFFFFF; }
+  .call-card { background: #FFFFFF; color: var(--navy-900); border-radius: 15px; padding: 13px; text-align: center; border: 2px solid var(--gold-400); }
+  .call-num { font-size: 24px; font-weight: 900; color: var(--navy-900); margin: 2px 0 8px; }
+  .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+  .btn-act { display: flex; align-items: center; justify-content: center; gap: 5px; padding: 10px 8px; border-radius: 10px; font-size: 12.2px; font-weight: 900; text-decoration: none; }
+  .btn-call { background: var(--navy-900); color: var(--gold-300); }
+  .btn-kakao { background: #FEE500; color: #191919; }
+  .btn-blog { display: block; margin-top: 7px; padding: 8px; border-radius: 9px; background: #03C75A; color: #FFFFFF; font-size: 11.8px; font-weight: 800; text-decoration: none; }
+  .top-return-btn { width: 100%; margin-top: 6px; padding: 8px; border-radius: 9px; border: 1px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.08); color: #E2E8F0; font-family: inherit; font-size: 11.5px; font-weight: 800; cursor: pointer; }
+
+  /* TOC Drawer */
+  .toc-backdrop { position: fixed; inset: 0; z-index: 90; background: rgba(6, 19, 38, 0.72); backdrop-filter: blur(4px); opacity: 0; pointer-events: none; transition: opacity 0.25s ease; display: flex; justify-content: center; align-items: flex-end; }
+  .toc-backdrop.open { opacity: 1; pointer-events: auto; }
+  .toc-sheet { width: 100%; max-width: 430px; max-height: 78dvh; background: #FFFFFF; border-radius: 20px 20px 0 0; padding: 16px 16px calc(var(--safe-bottom) + 18px); transform: translateY(100%); transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1); overflow-y: auto; }
+  .toc-backdrop.open .toc-sheet { transform: translateY(0); }
+  .toc-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 10px; margin-bottom: 8px; border-bottom: 1.5px solid var(--slate-200); }
+  .toc-head h3 { font-size: 15px; font-weight: 900; color: var(--navy-900); }
+  .toc-close { border: none; background: var(--slate-100); color: var(--slate-700); width: 28px; height: 28px; border-radius: 50%; font-size: 15px; font-weight: 800; cursor: pointer; }
+  .toc-list { list-style: none; display: flex; flex-direction: column; gap: 5px; }
+  .toc-item button { width: 100%; text-align: left; border: 1px solid var(--slate-200); background: var(--slate-50); border-radius: 10px; padding: 9px 11px; font-family: inherit; font-size: 12.2px; font-weight: 700; color: var(--navy-900); display: flex; align-items: center; gap: 8px; cursor: pointer; }
+  .toc-item button.active { background: var(--navy-900); color: #FFFFFF; border-color: var(--navy-900); }
+  .toc-num { font-size: 10.5px; font-weight: 900; color: var(--gold-600); background: var(--gold-100); padding: 2px 6px; border-radius: 5px; }
+  .toc-item button.active .toc-num { background: var(--gold-400); color: var(--navy-900); }
+</style>
+</head>
+<body>
+
+<div class="mobile-shell">
+  <div class="top-hud">
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="hud-pill"><span class="brand-dot"></span>UPi학원 · TURNAROUND</div>
+    <div class="hud-actions">
+      <div class="hud-counter" id="slideCounter">01 / 07</div>
+      <button type="button" class="toc-btn" id="openToc" aria-label="목차 열기">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <main class="snap-deck" id="snapDeck">
+
+    <!-- SLIDE 1: COVER & INSTRUCTOR -->
+    <section class="slide slide-dark" data-title="표지 · TURNAROUND & 강사 소개">
+      <div class="slide-stage">
+        <div class="slide-content">
+          <div class="hero-pills">
+            <span class="pill-gold">겨울 6주 플랜 · 1/11 ~ 2/28</span>
+            <span class="pill-glass">예비고1,2 (덕정 · 덕계)</span>
+          </div>
+          <h1 class="hero-main-title">TURN<br><span class="hl">AROUND</span></h1>
+          <div class="hero-sub">어휘·독해 역전 프로젝트</div>
+          <div class="hero-quote">덕정고2 직전 대비 <strong>77.3점(2등급) → 100점(1등급)</strong></div>
+          <div class="honor-pill" style="padding:8px 10px;">
+            <div style="margin-bottom:6px;">2026년 12월 14,15일 시행 덕정고1,2 2학기 2차 지필 고사 영어 - 각 학년 모두 '100점' 배출</div>
+            <div style="height:62px;">
+<svg viewBox="0 0 230 74" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="덕정고1,2 각 학년 모두 100점 배출 인포그래픽">
+  <defs>
+    <linearGradient id="gRing" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FDE68A"/>
+      <stop offset="50%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+    <linearGradient id="bCard" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1E3A8A"/>
+      <stop offset="100%" stop-color="#0B1F3A"/>
+    </linearGradient>
+  </defs>
+  <!-- Left Badge: 덕정고1 100점 -->
+  <rect x="2" y="4" width="104" height="66" rx="10" fill="url(#bCard)" stroke="url(#gRing)" stroke-width="1.8"/>
+  <text x="54" y="19" text-anchor="middle" font-size="8.2" font-weight="800" fill="#93C5FD">덕정고 1학년 영어</text>
+  <text x="54" y="45" text-anchor="middle" font-size="23" font-weight="900" fill="#FDE68A">100<tspan font-size="11" fill="#FFFFFF">점</tspan></text>
+  <rect x="22" y="51" width="64" height="13" rx="6.5" fill="#F59E0B"/>
+  <text x="54" y="60.5" text-anchor="middle" font-size="7.8" font-weight="900" fill="#0B1F3A">만점 · 1등급 배출</text>
+
+  <!-- Connector & Plus -->
+  <circle cx="115" cy="37" r="9.5" fill="#F59E0B"/>
+  <text x="115" y="41" text-anchor="middle" font-size="12" font-weight="900" fill="#0B1F3A">&amp;</text>
+
+  <!-- Right Badge: 덕정고2 100점 -->
+  <rect x="124" y="4" width="104" height="66" rx="10" fill="url(#bCard)" stroke="url(#gRing)" stroke-width="1.8"/>
+  <text x="176" y="19" text-anchor="middle" font-size="8.2" font-weight="800" fill="#93C5FD">덕정고 2학년 영어</text>
+  <text x="176" y="45" text-anchor="middle" font-size="23" font-weight="900" fill="#FDE68A">100<tspan font-size="11" fill="#FFFFFF">점</tspan></text>
+  <rect x="144" y="51" width="64" height="13" rx="6.5" fill="#F59E0B"/>
+  <text x="176" y="60.5" text-anchor="middle" font-size="7.8" font-weight="900" fill="#0B1F3A">만점 · 1등급 배출</text>
+</svg>
+</div>
+          </div>
+          <div class="meta-chips">
+            <div class="meta-chip"><span class="ml">반별 정원</span><span class="mv">학년별 각 1개반 10명 마감</span></div>
+            <div class="meta-chip"><span class="ml">수업 일정</span><span class="mv">주 2회 × 2시간 + 클리닉</span></div>
+          </div>
+          <div class="inst-card">
+            <img class="inst-photo" src="https://drive.google.com/thumbnail?id=18oF90klaYnRR5hqgpO9jBYAcYqdNmxZk&sz=w1000" referrerpolicy="no-referrer" alt="이성준 강사 프로필 사진">
+            <div>
+              <div class="inst-name">이성준 강사 <span>Woody T.</span></div>
+              <ul class="inst-list">
+                <li>고등부 영어 <strong>17년</strong></li>
+                <li>진로·입시·학습 코칭</li>
+                <li>대입 컨설팅 <strong>9년</strong></li>
+                <li>(전) 이투스 검토단</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>UPi학원 ㅣ 031.859.0509</span>
+        <span class="swipe-hint">위로 스와이프 ↓</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: PROVEN RESULTS -->
+    <section class="slide slide-light" data-title="01. 실제 시험 성과 & 적중률 데이터">
+      <div class="slide-stage">
+        <div class="slide-content">
+          <div>
+            <span class="sec-kicker">PROVEN DATA · 실제 시험 결과</span>
+            <h2 class="sec-h">숫자가 증명하는 <span class="hl">덕정·덕계 1등급 공식</span></h2>
+          </div>
+          <div class="kpi-row">
+            <div class="kpi-tile k1"><div class="kpi-lbl">덕정고2 상승</div><div class="kpi-val">+22.7점</div><div class="kpi-sub">77.3→100점</div></div>
+            <div class="kpi-tile k2"><div class="kpi-lbl">자체교재 적중</div><div class="kpi-val">90% 이상</div><div class="kpi-sub">기출 결 분석</div></div>
+            <div class="kpi-tile k3"><div class="kpi-lbl">소수정예 관리</div><div class="kpi-val">학년별 1개반 10명</div><div class="kpi-sub">1:1 전담 클리닉</div></div>
+          </div>
+          <div class="card">
+            <div style="font-size:11.5px;font-weight:900;color:var(--navy-900);margin-bottom:4px;">덕정고2 성적 수직 상승 곡선</div>
+            
+<svg viewBox="0 0 340 120" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="덕정고2 77.3점에서 100점 수직 상승 그래프">
+  <defs>
+    <linearGradient id="areaG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1D4ED8" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#1D4ED8" stop-opacity="0.02"/>
+    </linearGradient>
+    <linearGradient id="barHi" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1D4ED8"/>
+      <stop offset="100%" stop-color="#0B1F3A"/>
+    </linearGradient>
+  </defs>
+  <line x1="34" y1="18" x2="328" y2="18" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="28" y="21" text-anchor="end" font-size="8.5" font-weight="700" fill="#94A3B8">100</text>
+  <line x1="34" y1="54" x2="328" y2="54" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="28" y="57" text-anchor="end" font-size="8.5" font-weight="700" fill="#94A3B8">80</text>
+  <line x1="34" y1="96" x2="328" y2="96" stroke="#CBD5E1" stroke-width="1.4"/>
+  <path d="M98 58 C150 58, 180 18, 250 18 L250 96 L98 96 Z" fill="url(#areaG)"/>
+  <rect x="62" y="58" width="72" height="38" rx="6" fill="#CBD5E1"/>
+  <rect x="62" y="58" width="72" height="4" rx="2" fill="#64748B"/>
+  <text x="98" y="51" text-anchor="middle" font-size="12" font-weight="900" fill="#475569">77.3점</text>
+  <text x="98" y="77" text-anchor="middle" font-size="9" font-weight="800" fill="#334155">직전 2등급</text>
+  <path d="M98 58 C150 58, 180 18, 250 18" fill="none" stroke="#1D4ED8" stroke-width="2.6" stroke-linecap="round"/>
+  <rect x="136" y="8" width="72" height="20" rx="10" fill="#F59E0B"/>
+  <text x="172" y="21.5" text-anchor="middle" font-size="10" font-weight="900" fill="#0B1F3A">+22.7점 UP</text>
+  <rect x="212" y="18" width="78" height="78" rx="6" fill="url(#barHi)"/>
+  <rect x="212" y="18" width="78" height="4" rx="2" fill="#F59E0B"/>
+  <text x="251" y="45" text-anchor="middle" font-size="16" font-weight="900" fill="#FFFFFF">100점</text>
+  <rect x="224" y="52" width="54" height="16" rx="8" fill="#F59E0B"/>
+  <text x="251" y="63" text-anchor="middle" font-size="9" font-weight="900" fill="#0B1F3A">1등급 달성</text>
+  <text x="251" y="83" text-anchor="middle" font-size="8.5" font-weight="700" fill="#DBEAFE">덕정고2 사례</text>
+  <text x="98" y="112" text-anchor="middle" font-size="8.5" font-weight="700" fill="#64748B">BEFORE</text>
+  <text x="251" y="112" text-anchor="middle" font-size="8.5" font-weight="900" fill="#1D4ED8">AFTER · UPi</text>
+</svg>
+
+          </div>
+          <div class="card" style="display:flex;align-items:center;gap:12px;">
+            <div style="flex-shrink:0;">
+<svg viewBox="0 0 120 120" width="92" height="92" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="자체 교재 시험 적중률 90% 이상">
+  <circle cx="60" cy="60" r="52" fill="none" stroke="#E2E8F0" stroke-width="1.2" stroke-dasharray="2 4"/>
+  <circle cx="60" cy="60" r="42" fill="none" stroke="#E2E8F0" stroke-width="9"/>
+  <circle cx="60" cy="60" r="42" fill="none" stroke="#1D4ED8" stroke-width="9" stroke-linecap="round" stroke-dasharray="242 264" transform="rotate(-90 60 60)"/>
+  <text x="60" y="56" text-anchor="middle" font-size="21" font-weight="900" fill="#0B1F3A">90%<tspan font-size="14" fill="#D97706">+</tspan></text>
+  <text x="60" y="73" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1D4ED8">자체교재 적중</text>
+</svg>
+</div>
+            <div style="font-size:11.8px;color:var(--slate-700);line-height:1.46;">
+              <strong style="display:block;color:var(--navy-900);font-size:12.8px;margin-bottom:3px;">적중률 90% 이상 자체 제작 교재</strong>
+              불필요한 암기를 줄이고 학교 출제 핵심에만 집중해 최단 시간 1등급 역량을 완성합니다.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>01 / 검증된 성과 데이터</span>
+        <span class="swipe-hint">3초 자가진단 ↓</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: DIAGNOSTIC & BEFORE/AFTER -->
+    <section class="slide slide-warm" data-title="02. 3초 자가진단 & 시스템 비교">
+      <div class="slide-stage">
+        <div class="slide-content">
+          <div>
+            <span class="sec-kicker">DIAGNOSTIC · 3초 자가진단</span>
+            <h2 class="sec-h">왜 <span class="hl">과정만 힘들고</span> 등급은 안 올랐을까?</h2>
+          </div>
+          <div class="card" style="background:var(--blue-50);border-color:#93C5FD;">
+            <ul class="chk-list">
+              <li><span class="chk-b">✓</span><span><strong>2학기 기말고사 성적과 학년 등급</strong>이 기대보다 낮게 나와 새 학기 반전이 시급하다.</span></li>
+              <li><span class="chk-b">✓</span><span>기존 시험 대비 체계가 불만족스러워 <strong>과정만 힘들고 노력 대비 성적이 아쉬웠다.</strong></span></li>
+              <li><span class="chk-b">✓</span><span>내신과 수능을 아우르는 <strong>최신 대입 기준 개별 플랜</strong>이 필요하다.</span></li>
+            </ul>
+          </div>
+          <div class="vs-bad">
+            <strong>✗ 과정만 힘들었던 기존 시험 대비</strong>
+            취약점 진단 없는 획일적 대형 강의 · 과도한 양치기 암기 · 당일 오답 방치로 노력 대비 등급 정체
+          </div>
+          <div class="vs-good">
+            <strong>✓ UPi TURNAROUND 6주 역전 시스템</strong>
+            TURNAROUND 3중 모듈 진단 → 맞춤 자체 교재(90%+) → 1:1 전담 클리닉 → 최신 대입 개별 플랜
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>02 / 자가진단 &amp; 시스템 비교</span>
+        <span class="swipe-hint">6주 커리큘럼 개요 ↓</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: 6-WEEK CURRICULUM OVERVIEW -->
+    <section class="slide slide-dark" data-title="03. 겨울 6주 역전 커리큘럼 4대 축">
+      <div class="slide-stage">
+        <div class="slide-content">
+          <div>
+            <span class="sec-kicker">6-WEEK ARCHITECTURE</span>
+            <h2 class="sec-h">TURNAROUND → <span class="hl">본수업 독해력 증강</span></h2>
+            <p class="sec-desc">내신/수능 영어 기초 체력인 「고등 레벨 어휘력 및 독해력 증강」 완성</p>
+          </div>
+          <div class="curr-stack">
+            <div style="background:rgba(255,255,255,0.08);border:1px solid rgba(245,158,11,0.5);border-radius:12px;padding:11px 12px;">
+              <div style="font-size:11px;font-weight:900;color:var(--gold-400);margin-bottom:2px;">STEP 1 · 1주차 · TURNAROUND</div>
+              <div style="font-size:13.5px;font-weight:900;color:#FFFFFF;margin-bottom:2px;">3중 어휘력·독해력 모듈화 정밀 진단</div>
+              <div style="font-size:11.4px;color:#CBD5E1;">1등급에 부족한 어휘·독해 결손 지점을 3중 모듈 데이터로 정확히 파악</div>
+            </div>
+            <div style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.16);border-radius:12px;padding:11px 12px;">
+              <div style="font-size:11px;font-weight:900;color:#93C5FD;margin-bottom:2px;">STEP 2 · 2~3주차 · TURNAROUND 3</div>
+              <div style="font-size:13.5px;font-weight:900;color:#FFFFFF;margin-bottom:2px;">진단 맞춤 '자체 제작 어휘·독해 교재' 수업</div>
+              <div style="font-size:11.4px;color:#CBD5E1;">'자체 제작 어휘 학습 교재' &amp; '독해력 향상 학습 교재' 제공·수업 + 1:1 클리닉</div>
+            </div>
+            <div style="background:linear-gradient(125deg,rgba(245,158,11,0.22),rgba(29,78,216,0.24));border:1.5px solid var(--gold-400);border-radius:12px;padding:10px 12px;">
+              <div style="font-size:11px;font-weight:900;color:var(--gold-300);margin-bottom:2px;">STEP 3 · 4~6주차 · 본수업 집중 확장</div>
+              <div style="font-size:13.5px;font-weight:900;color:#FFFFFF;margin-bottom:2px;">덕정/덕계 내신 교과서 &amp; 수능 기출 독해력 증강</div>
+              <div style="font-size:11.4px;color:#FEF3C7;">자체 제작 기출 지문 활용 독해력 증강 · 재원생 본수업 연계 1:1 클리닉 완결</div>
+            </div>
+            <div style="background:rgba(29,78,216,0.28);border:1px solid #60A5FA;border-radius:10px;padding:8px 11px;font-size:11px;color:#E2E8F0;line-height:1.45;">
+              <strong style="color:var(--gold-300);">⟲ 유기적 누적 연계 학습:</strong> 주차별 분절 수업이 아닌, 1~6주 진단·교재·본수업·재원생 1:1 클리닉이 하나로 연결됩니다.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>03 / 6주 커리큘럼 구조</span>
+        <span class="swipe-hint">1~3주차 상세 ↓</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: CURRICULUM WEEK 1~3 -->
+    <section class="slide slide-light" data-title="04-A. 주차별 커리큘럼: 1~3주차">
+      <div class="slide-stage">
+        <div class="slide-content">
+          <div>
+            <span class="sec-kicker">CURRICULUM 1/2 · 진단 &amp; 맞춤 교재</span>
+            <h2 class="sec-h">주차별 커리큘럼 <span class="hl">1~3주차</span></h2>
+          </div>
+          <div class="curr-stack">
+            <div class="week-group gold-hd">
+              <div class="wg-head"><div class="wg-title"><span>1주차</span>TURNAROUND · 3중 모듈화 진단</div><span class="wg-sub">1~2회</span></div>
+              <div class="ses-row">
+                <div class="ses-top"><span class="ses-num">1회</span><strong>3중 어휘력 모듈화 정밀 진단</strong></div>
+                <div class="ses-goal">[목표] 개인별 고등·내신·수능 어휘 결손 데이터화</div>
+              </div>
+              <div class="ses-row">
+                <div class="ses-top"><span class="ses-num">2회</span><strong>3중 독해력 모듈화 진단 &amp; 1:1 리포트</strong></div>
+                <div class="ses-goal">[목표] 1등급 결손 지점 특정 · 맞춤 교재 처방 확정</div>
+              </div>
+            </div>
+            <div class="week-group">
+              <div class="wg-head"><div class="wg-title"><span>2주차</span>TURNAROUND 3 · 자체 어휘 교재</div><span class="wg-sub">3~4회</span></div>
+              <div class="ses-row">
+                <div class="ses-topic">진단에 알맞은 <strong>'자체 제작 어휘 학습 교재'</strong> 제공·집중 수업 &amp; 1:1 전담 어휘 클리닉</div>
+                <div class="ses-goal">[목표] 고등 필수·고빈출 어휘망 구축 및 오답률 절감</div>
+              </div>
+            </div>
+            <div class="week-group gold-hd">
+              <div class="wg-head"><div class="wg-title"><span>3주차</span>TURNAROUND 3 · 자체 독해 교재</div><span class="wg-sub">5~6회</span></div>
+              <div class="ses-row">
+                <div class="ses-topic">진단에 알맞은 <strong>'독해력 향상 학습 교재'</strong> 제공·구문 직독직해 수업 &amp; 1:1 클리닉</div>
+                <div class="ses-goal">[목표] 복문·장문 구조 즉시 파악 및 문맥 의역 체화</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>04-A / 1~3주차 커리큘럼</span>
+        <span class="swipe-hint">4~6주차 상세 ↓</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: CURRICULUM WEEK 4~6 -->
+    <section class="slide slide-light" data-title="04-B. 주차별 커리큘럼: 4~6주차">
+      <div class="slide-stage">
+        <div class="slide-content">
+          <div>
+            <span class="sec-kicker">CURRICULUM 2/2 · 본수업 확장 &amp; 완성</span>
+            <h2 class="sec-h">주차별 커리큘럼 <span class="hl">4~6주차</span></h2>
+          </div>
+          <div class="curr-stack">
+            <div class="week-group">
+              <div class="wg-head"><div class="wg-title"><span>4주차</span>본수업 확장 ① · 덕정/덕계 내신</div><span class="wg-sub">7~8회</span></div>
+              <div class="ses-row">
+                <div class="ses-topic">자체 제작 <strong>"덕정/덕계 내신 교과서"</strong> 핵심 지문 활용 <strong>독해력 증강 학습 &amp; 1:1 클리닉</strong></div>
+                <div class="ses-goal">[목표] 학교별 출제 포인트·변형 구조 선점 및 서술형 대응</div>
+              </div>
+            </div>
+            <div class="week-group gold-hd">
+              <div class="wg-head"><div class="wg-title"><span>5주차</span>본수업 확장 ② · 수능 대비 기출</div><span class="wg-sub">9~10회</span></div>
+              <div class="ses-row">
+                <div class="ses-topic">자체 제작 <strong>"수능 대비 기출 지문"</strong> 활용 고난도 <strong>독해력 증강 학습 &amp; 1:1 오답 클리닉</strong></div>
+                <div class="ses-goal">[목표] 빈칸·순서·삽입 고난도 지문 근거 도출 및 속도 향상</div>
+              </div>
+            </div>
+            <div class="week-group">
+              <div class="wg-head"><div class="wg-title"><span>6주차</span>최종 완성 · 역량 검증 &amp; 대입 플랜</div><span class="wg-sub">11~12회</span></div>
+              <div class="ses-row">
+                <div class="ses-topic">통합 실전 평가로 <strong>고등 레벨 어휘력·독해력 증강</strong> 검증 + <strong>최신 대입 기준 1:1 전문 상담</strong></div>
+                <div class="ses-goal">[목표] 내신 1등급·수능 종합 역량 및 개별 대입 로드맵 완성</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>04-B / 4~6주차 커리큘럼</span>
+        <span class="swipe-hint">등록 혜택 &amp; 상담 ↓</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: ENROLLMENT CTA & FIXED FOOTER -->
+    <section class="slide slide-dark" data-title="05. 모집 요강 · 혜택 · 오시는 길">
+      <div class="slide-stage">
+        <div class="slide-content">
+          <div style="text-align:center;">
+            <span class="sec-kicker">GOLDEN TIME · 겨울 6주 플랜</span>
+            <h2 class="sec-h" style="margin-top:4px;">학년별 각 1개반 10명 마감<br><span class="hl">무료 정밀 진단</span> 지금 예약하세요</h2>
+          </div>
+
+          <div class="cta-info-list">
+            <div class="cta-info-item"><span class="cta-k">모집 대상</span><span class="cta-v">예비고1,2 (덕정 · 덕계) (학년별 각 1개반 10명 마감)</span></div>
+            <div class="cta-info-item"><span class="cta-k">운영 기간</span><span class="cta-v">1/11 ~ 2/28 · 주 2회 2h + 추가 클리닉</span></div>
+            <div class="cta-info-item"><span class="cta-k">제공 혜택</span><span class="cta-v">무료 3중 진단 + 1:1 대입 플랜 + 등록 혜택</span></div>
+          </div>
+
+          <div class="call-card">
+            <div style="font-size:11px;font-weight:800;color:var(--gold-600);">전화·문자·카톡 예약 → 무료 진단 → 결과 분석·반 배정</div>
+            <div class="call-num">031.859.0509</div>
+            <div class="btn-row">
+              <a class="btn-act btn-call" href="tel:031-859-0509">전화 상담 연결</a>
+              <a class="btn-act btn-kakao" href="http://pf.kakao.com/_xexcxjxmn" target="_blank" rel="noopener">카카오톡 채널</a>
+            </div>
+            <a class="btn-blog" href="https://blog.naver.com/upidu" target="_blank" rel="noopener">네이버 블로그 · 덕정고 100점 분석 보기</a>
+          </div>
+
+          <div style="text-align:center;padding:6px 8px;border-top:1px dashed rgba(255,255,255,0.22);">
+            <div style="font-size:13px;font-weight:900;color:#FFFFFF;">“같은 과정으로 다른 결과가 나오진 않습니다.”</div>
+            <div style="font-size:10px;font-style:italic;color:#94A3B8;margin-top:2px;">Same process never yields different results.</div>
+          </div>
+          <div style="height:78px;">
+<svg viewBox="0 0 280 104" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="UPi학원 약도 - 경기도 양주시 회정로 114 금강프라자 3,5층">
+  <rect width="280" height="104" rx="8" fill="#122E56"/>
+  <path d="M0 72 L280 72" stroke="#1D437A" stroke-width="15"/>
+  <path d="M0 72 L280 72" stroke="#60A5FA" stroke-width="1.2" stroke-dasharray="5 4" opacity="0.8"/>
+  <path d="M72 0 L72 104 M210 0 L210 104" stroke="#0B1F3A" stroke-width="9" opacity="0.6"/>
+  <rect x="12" y="65" width="48" height="14" rx="3" fill="#0B1F3A"/>
+  <text x="36" y="75" text-anchor="middle" font-size="8" font-weight="800" fill="#FDE68A">회정로</text>
+  <rect x="86" y="14" width="110" height="44" rx="7" fill="#1D4ED8" stroke="#F59E0B" stroke-width="1.6"/>
+  <circle cx="141" cy="29" r="6" fill="#F59E0B"/>
+  <circle cx="141" cy="29" r="2.4" fill="#0B1F3A"/>
+  <text x="141" y="49" text-anchor="middle" font-size="9.5" font-weight="900" fill="#FFFFFF">UPi학원 · 금강프라자 3,5층</text>
+  <text x="12" y="21" font-size="7.8" font-weight="700" fill="#CBD5E1">◀ 덕정고 · 덕정역</text>
+  <text x="268" y="21" text-anchor="end" font-size="7.8" font-weight="700" fill="#CBD5E1">덕계고 · 회정 ▶</text>
+  <text x="141" y="95" text-anchor="middle" font-size="8" font-weight="700" fill="#E2E8F0">경기도 양주시 회정로 114 금강프라자 3,5층</text>
+</svg>
+</div>
+          <div style="text-align:center;font-size:11px;color:#CBD5E1;font-weight:700;">
+            UPi학원 ㅣ 경기도 양주시 회정로 114 금강프라자 3,5층 ㅣ 031.859.0509
+          </div>
+          <button type="button" class="top-return-btn" id="returnTopBtn">↑ 처음으로 돌아가기</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- TOC Drawer -->
+<div class="toc-backdrop" id="tocBackdrop" aria-hidden="true">
+  <div class="toc-sheet" role="dialog" aria-label="슬라이드 목차">
+    <div class="toc-head">
+      <h3>TURNAROUND 겨울 6주 플랜 목차</h3>
+      <button type="button" class="toc-close" id="closeToc" aria-label="목차 닫기">✕</button>
+    </div>
+    <ul class="toc-list" id="tocList"></ul>
+  </div>
+</div>
+
+<script>
+(function () {
+  const deck = document.getElementById('snapDeck');
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const progressFill = document.getElementById('progressFill');
+  const slideCounter = document.getElementById('slideCounter');
+  const tocBackdrop = document.getElementById('tocBackdrop');
+  const tocList = document.getElementById('tocList');
+  const openToc = document.getElementById('openToc');
+  const closeToc = document.getElementById('closeToc');
+  const returnTopBtn = document.getElementById('returnTopBtn');
+  const total = slides.length;
+
+  slides.forEach((slide, idx) => {
+    const li = document.createElement('li');
+    li.className = 'toc-item';
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    const num = String(idx + 1).padStart(2, '0');
+    btn.innerHTML = `<span class="toc-num">${num}</span><span>${slide.dataset.title || '슬라이드 ' + num}</span>`;
+    btn.addEventListener('click', () => {
+      slide.scrollIntoView({ behavior: 'smooth' });
+      toggleToc(false);
+    });
+    li.appendChild(btn);
+    tocList.appendChild(li);
+  });
+
+  function updateHUD(index) {
+    const num = String(index + 1).padStart(2, '0');
+    const tot = String(total).padStart(2, '0');
+    slideCounter.textContent = `${num} / ${tot}`;
+    progressFill.style.width = `${((index + 1) / total) * 100}%`;
+    tocList.querySelectorAll('button').forEach((b, i) => b.classList.toggle('active', i === index));
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting && entry.intersectionRatio >= 0.55) {
+        const idx = slides.indexOf(entry.target);
+        if (idx !== -1) updateHUD(idx);
+      }
+    });
+  }, { root: deck, threshold: [0.55, 0.75] });
+  slides.forEach((s) => observer.observe(s));
+
+  function fitAllSlides() {
+    slides.forEach((slide) => {
+      const stage = slide.querySelector('.slide-stage');
+      const content = slide.querySelector('.slide-content');
+      if (!stage || !content) return;
+      content.style.transform = '';
+      content.style.width = '100%';
+      content.style.marginLeft = '';
+      stage.style.justifyContent = 'center';
+      const availH = stage.clientHeight;
+      const neededH = content.scrollHeight;
+      if (neededH > availH && availH > 0) {
+        const scale = Math.max(0.76, (availH - 2) / neededH);
+        content.style.transform = `scale(${scale.toFixed(4)})`;
+        content.style.width = `${(100 / scale).toFixed(2)}%`;
+        content.style.marginLeft = `${-((100 / scale - 100) / 2).toFixed(2)}%`;
+        stage.style.justifyContent = 'flex-start';
+      }
+    });
+  }
+
+  function toggleToc(show) {
+    tocBackdrop.classList.toggle('open', show);
+    tocBackdrop.setAttribute('aria-hidden', String(!show));
+  }
+  openToc.addEventListener('click', () => toggleToc(true));
+  closeToc.addEventListener('click', () => toggleToc(false));
+  tocBackdrop.addEventListener('click', (e) => { if (e.target === tocBackdrop) toggleToc(false); });
+  returnTopBtn.addEventListener('click', () => slides[0].scrollIntoView({ behavior: 'smooth' }));
+
+  window.addEventListener('load', () => { updateHUD(0); fitAllSlides(); });
+  window.addEventListener('resize', fitAllSlides);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitAllSlides);
+})();
+</script>
+</body>
+</html>
