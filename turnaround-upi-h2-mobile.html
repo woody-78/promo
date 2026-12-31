@@ -424,17 +424,59 @@
   }
 
   /* CTA Slide */
-  .cta-info-list { display: flex; flex-direction: column; gap: 6px; }
-  .cta-info-item { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14); border-radius: 10px; padding: 8px 11px; display: grid; grid-template-columns: 64px 1fr; gap: 8px; align-items: center; }
-  .cta-k { font-size: 11px; font-weight: 800; color: var(--gold-400); }
-  .cta-v { font-size: 11.8px; font-weight: 700; color: #FFFFFF; }
-  .call-card { background: #FFFFFF; color: var(--navy-900); border-radius: 15px; padding: 13px; text-align: center; border: 2px solid var(--gold-400); }
-  .call-num { font-size: 24px; font-weight: 900; color: var(--navy-900); margin: 2px 0 8px; }
-  .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
-  .btn-act { display: flex; align-items: center; justify-content: center; gap: 5px; padding: 10px 8px; border-radius: 10px; font-size: 12.2px; font-weight: 900; text-decoration: none; }
+  .cta-info-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: linear-gradient(160deg, rgba(29, 78, 216, 0.20), rgba(11, 31, 58, 0.72));
+    border: 1.2px solid rgba(245, 158, 11, 0.38);
+    border-radius: 13px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.24);
+  }
+  .cta-info-item {
+    padding: 10px 10px 11px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 6px;
+  }
+  .cta-info-item:first-child {
+    border-right: 1px solid rgba(255, 255, 255, 0.16);
+  }
+  .cta-k {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2.5px 9px;
+    border-radius: 999px;
+    background: rgba(245, 158, 11, 0.16);
+    border: 1px solid rgba(245, 158, 11, 0.42);
+    font-size: 10.2px;
+    font-weight: 800;
+    color: var(--gold-300);
+    line-height: 1.2;
+    letter-spacing: 0.01em;
+    flex-shrink: 0;
+  }
+  .cta-v {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #FFFFFF;
+    line-height: 1.4;
+    word-break: keep-all;
+  }
+  .call-card { background: #FFFFFF; color: var(--navy-900); border-radius: 16px; padding: 18px 15px 15px; text-align: center; border: 2.5px solid var(--gold-400); box-shadow: 0 12px 28px rgba(245, 158, 11, 0.24), 0 6px 18px rgba(0, 0, 0, 0.35); }
+  .call-num { font-size: 34px; font-weight: 900; color: var(--navy-900); letter-spacing: -0.02em; line-height: 1.12; margin: 6px 0 12px; }
+  .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .btn-act { display: flex; align-items: center; justify-content: center; gap: 5px; padding: 12px 10px; border-radius: 10px; font-size: 13px; font-weight: 900; text-decoration: none; }
   .btn-call { background: var(--navy-900); color: var(--gold-300); }
   .btn-kakao { background: #FEE500; color: #191919; }
-  .btn-blog { display: block; margin-top: 7px; padding: 8px; border-radius: 9px; background: #03C75A; color: #FFFFFF; font-size: 11.8px; font-weight: 800; text-decoration: none; }
+  .btn-blog { display: block; margin-top: 9px; padding: 10px; border-radius: 9px; background: #03C75A; color: #FFFFFF; font-size: 12.2px; font-weight: 800; text-decoration: none; }
   .top-return-btn { width: 100%; margin-top: 6px; padding: 8px; border-radius: 9px; border: 1px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.08); color: #E2E8F0; font-family: inherit; font-size: 11.5px; font-weight: 800; cursor: pointer; }
 
   /* TOC Drawer */
@@ -1082,7 +1124,7 @@
           </div>
           <div class="curr-stack diff3-stack">
             <div class="week-group gold-hd diff-compact">
-              <div class="wg-head"><div class="wg-title"><span>차별화 01</span>TURNAROUND · 3중 모듈화 진단</div><span class="wg-sub">POINT 01</span></div>
+              <div class="wg-head"><div class="wg-title"><span>POINT 01</span>TURNAROUND · 3중 모듈화 진단</div></div>
               <div class="ses-row">
                 <div class="ses-top"><span class="ses-num">핵심 1</span><strong>3중 어휘력 모듈화 정밀 진단</strong></div>
                 <div class="ses-goal">[목표] 개인별 고등·내신·수능 어휘 결손 데이터화</div>
@@ -1094,7 +1136,7 @@
             </div>
 
             <div class="week-group diff-featured">
-              <div class="wg-head"><div class="wg-title"><span>차별화 02</span>수능 어휘 어원-독해 연계 자체 교재 제작</div><span class="wg-sub">CORE · POINT 02</span></div>
+              <div class="wg-head"><div class="wg-title"><span>POINT 02</span>수능 어휘 어원-독해 연계 자체 교재 제작</div></div>
               <div class="ses-row">
                 <div class="ses-topic"><strong>수능 어휘 어원-독해 연계 자체 교재</strong> 제공·집중 수업 &amp; 1:1 전담 클리닉</div>
                 <div class="ses-goal">[목표] 수능 핵심 어휘 어원-독해 연계 수능독해력 증강 검증</div>
@@ -1108,7 +1150,7 @@
             </div>
 
             <div class="week-group gold-hd diff-compact">
-              <div class="wg-head"><div class="wg-title"><span>차별화 03</span>본수업 확장 · 수능 대비 기출</div><span class="wg-sub">POINT 03</span></div>
+              <div class="wg-head"><div class="wg-title"><span>POINT 03</span>본수업 확장 · 수능 대비 기출</div></div>
               <div class="ses-row">
                 <div class="ses-topic">자체 제작 <strong>"수능 대비 기출 지문"</strong> 활용 고난도 <strong>독해력 증강 학습 &amp; 1:1 오답 클리닉</strong></div>
                 <div class="ses-goal">[목표] 빈칸·순서·삽입 고난도 지문 근거 도출 및 속도 향상</div>
@@ -1140,12 +1182,12 @@
           </div>
 
           <div class="cta-info-list">
-            <div class="cta-info-item"><span class="cta-k">모집 대상</span><span class="cta-v">예비고 1,2학년 재학생</span></div>
-            <div class="cta-info-item"><span class="cta-k">제공 혜택</span><span class="cta-v">무료 3중 진단 + 등록 혜택</span></div>
+            <div class="cta-info-item"><span class="cta-k">모집 대상</span><span class="cta-v">UPi 학원 ㅣ 재원생 및 신입생</span></div>
+            <div class="cta-info-item"><span class="cta-k">제공 혜택</span><span class="cta-v">어휘력 · 독해력 3중 진단 및 평가<br>1:1 맞춤형 보완 프로그램</span></div>
           </div>
 
           <div class="call-card">
-            <div style="font-size:11px;font-weight:800;color:var(--gold-600);">전화·문자·카톡 예약 → 무료 진단 → 결과 분석·반 배정</div>
+            <div style="font-size:11.8px;font-weight:800;color:var(--gold-600);">전화·문자·카톡 예약 → 무료 진단 → 결과 분석·반 배정</div>
             <div class="call-num">031.859.0509</div>
             <div class="btn-row">
               <a class="btn-act btn-call" href="tel:031-859-0509">전화 상담 연결</a>
